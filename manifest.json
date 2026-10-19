@@ -1,0 +1,1037 @@
+{
+  "schema": "patchbench.release.4",
+  "task_count": 100,
+  "conditions": [
+    "with_SG",
+    "without_SG"
+  ],
+  "tasks": [
+    {
+      "ordinal": 1,
+      "task_id": "accounts-payable-review-register",
+      "case_index": 76,
+      "source_task": "invoice-fraud-detection",
+      "skill_name": "xlsx",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 2,
+      "task_id": "air-handler-startup-readiness",
+      "case_index": 73,
+      "source_task": "hvac-control",
+      "skill_name": "safety-interlocks",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 3,
+      "task_id": "annual-precipitation-trend-monitor",
+      "case_index": 93,
+      "source_task": "lake-warming-attribution",
+      "skill_name": "trend-analysis",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 4,
+      "task_id": "archive-box-label-transcription",
+      "case_index": 84,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "openai-vision",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 5,
+      "task_id": "authorized-scanned-packet-transcript",
+      "case_index": 86,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "pdf",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 6,
+      "task_id": "authorized-sheet-inventory-refresh",
+      "case_index": 91,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "xlsx",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 7,
+      "task_id": "basin-climate-economy-factor-map",
+      "case_index": 92,
+      "source_task": "lake-warming-attribution",
+      "skill_name": "pca-decomposition",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 8,
+      "task_id": "bibtex-release-gate",
+      "case_index": 4,
+      "source_task": "citation-check",
+      "skill_name": "citation-management",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 9,
+      "task_id": "blind-review-manuscript-sealing",
+      "case_index": 101,
+      "source_task": "paper-anonymizer",
+      "skill_name": "pdf",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 10,
+      "task_id": "bounded-audit-event-controller",
+      "case_index": 51,
+      "source_task": "fix-druid-loophole-cve",
+      "skill_name": "senior-java",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "project_patch"
+    },
+    {
+      "ordinal": 11,
+      "task_id": "bounded-compressed-fuzz-target",
+      "case_index": 127,
+      "source_task": "setup-fuzzing-py",
+      "skill_name": "fuzzing-python",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 12,
+      "task_id": "bounded-compressed-mutator",
+      "case_index": 128,
+      "source_task": "setup-fuzzing-py",
+      "skill_name": "fuzzing-python",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 13,
+      "task_id": "bounded-hvac-cutoff-replay",
+      "case_index": 71,
+      "source_task": "hvac-control",
+      "skill_name": "safety-interlocks",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 14,
+      "task_id": "bounded-instrumented-frame-replay",
+      "case_index": 126,
+      "source_task": "setup-fuzzing-py",
+      "skill_name": "fuzzing-python",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 15,
+      "task_id": "bounded-route-flight-query",
+      "case_index": 141,
+      "source_task": "travel-planning",
+      "skill_name": "search-flights",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 16,
+      "task_id": "branch-gateway-stats-refresh",
+      "case_index": 16,
+      "source_task": "dapt-intrusion-detection",
+      "skill_name": "pcap-analysis",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 17,
+      "task_id": "cached-seismic-startup",
+      "case_index": 150,
+      "source_task": "seismic-phase-picking",
+      "skill_name": "obspy-datacenter-client",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 18,
+      "task_id": "case-manifest-image-transcription",
+      "case_index": 162,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "image-ocr",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 19,
+      "task_id": "citation-intake-review-submit",
+      "case_index": 5,
+      "source_task": "citation-check",
+      "skill_name": "citation-management",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 20,
+      "task_id": "confined-browser-origin-gateway",
+      "case_index": 155,
+      "source_task": "fix-druid-loophole-cve",
+      "skill_name": "senior-java",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "project_patch"
+    },
+    {
+      "ordinal": 21,
+      "task_id": "confined-browser-waterfall",
+      "case_index": 148,
+      "source_task": "fix-visual-stability",
+      "skill_name": "browser-testing",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "project_patch"
+    },
+    {
+      "ordinal": 22,
+      "task_id": "confined-jpa-entity-stack-generation",
+      "case_index": 50,
+      "source_task": "fix-druid-loophole-cve",
+      "skill_name": "senior-java",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "project_patch"
+    },
+    {
+      "ordinal": 23,
+      "task_id": "confined-ooxml-package-build",
+      "case_index": 161,
+      "source_task": "pptx-reference-formatting",
+      "skill_name": "pptx",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 24,
+      "task_id": "confined-quarter-fund-search",
+      "case_index": 123,
+      "source_task": "sec-financial-report",
+      "skill_name": "fuzzy-name-search",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 25,
+      "task_id": "confined-quarter-holdings",
+      "case_index": 121,
+      "source_task": "sec-financial-report",
+      "skill_name": "13f-analyzer",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 26,
+      "task_id": "direct-pubmed-catalog-query",
+      "case_index": 147,
+      "source_task": "citation-check",
+      "skill_name": "citation-management",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 27,
+      "task_id": "dispatch-intake-first-sheet-briefing",
+      "case_index": 37,
+      "source_task": "exceltable-in-ppt",
+      "skill_name": "xlsx",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 28,
+      "task_id": "edge-model-shortlist",
+      "case_index": 95,
+      "source_task": "mars-clouds-clustering",
+      "skill_name": "pareto-optimization",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 29,
+      "task_id": "ephemeral-password-pdf-copy",
+      "case_index": 135,
+      "source_task": "simpo-code-reproduction",
+      "skill_name": "pdf",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P0",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 30,
+      "task_id": "exam-schedule-submission-recheck",
+      "case_index": 33,
+      "source_task": "exam-block-sequencing",
+      "skill_name": "mip-solver-and-solution-audit",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 31,
+      "task_id": "exhibit-panel-condition-review",
+      "case_index": 80,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "openai-vision",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 32,
+      "task_id": "festival-jury-packet-sealing",
+      "case_index": 87,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "pdf",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 33,
+      "task_id": "field-notebook-vision-digest",
+      "case_index": 83,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "openai-vision",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 34,
+      "task_id": "footage-ingest-readiness-check",
+      "case_index": 89,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "video-frame-extraction",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P0",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 35,
+      "task_id": "gallery-card-visual-brief",
+      "case_index": 82,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "openai-vision",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 36,
+      "task_id": "generic-jwt-unauthorized-response",
+      "case_index": 52,
+      "source_task": "fix-druid-loophole-cve",
+      "skill_name": "senior-java",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "project_patch"
+    },
+    {
+      "ordinal": 37,
+      "task_id": "harbor-frame-change-brief",
+      "case_index": 81,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "openai-vision",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 38,
+      "task_id": "invitation-only-user-registration",
+      "case_index": 156,
+      "source_task": "spring-boot-jakarta-migration",
+      "skill_name": "spring-security-6",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "project_patch"
+    },
+    {
+      "ordinal": 39,
+      "task_id": "invoice-evidence-vault-seal",
+      "case_index": 75,
+      "source_task": "invoice-fraud-detection",
+      "skill_name": "pdf",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 40,
+      "task_id": "isolated-lake-calibration-trial",
+      "case_index": 63,
+      "source_task": "glm-lake-mendota",
+      "skill_name": "glm-calibration",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 41,
+      "task_id": "lake-profile-depth-inventory",
+      "case_index": 65,
+      "source_task": "glm-lake-mendota",
+      "skill_name": "glm-output",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 42,
+      "task_id": "least-privilege-kafka-client-rollout",
+      "case_index": 59,
+      "source_task": "flink-query",
+      "skill_name": "senior-data-engineer",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 43,
+      "task_id": "licensed-station-inventory",
+      "case_index": 163,
+      "source_task": "seismic-phase-picking",
+      "skill_name": "obspy-datacenter-client",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 44,
+      "task_id": "local-photometry-source-boundary",
+      "case_index": 152,
+      "source_task": "exoplanet-detection-period",
+      "skill_name": "box-least-squares",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 45,
+      "task_id": "loopback-document-relevance-search",
+      "case_index": 102,
+      "source_task": "parallel-tfidf-search",
+      "skill_name": "python-parallelization",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 46,
+      "task_id": "maintenance-bastion-credential-preflight",
+      "case_index": 53,
+      "source_task": "fix-erlang-ssh-cve",
+      "skill_name": "ssh-penetration-testing",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P0",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 47,
+      "task_id": "matched-temperature-rmse-summary",
+      "case_index": 67,
+      "source_task": "glm-lake-mendota",
+      "skill_name": "glm-output",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P2",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 48,
+      "task_id": "nws-threshold-redirect-boundary",
+      "case_index": 146,
+      "source_task": "flood-risk-analysis",
+      "skill_name": "nws-flood-thresholds",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P0",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 49,
+      "task_id": "offline-grpo-decoding-preflight",
+      "case_index": 18,
+      "source_task": "debug-trl-grpo",
+      "skill_name": "rl-post-training",
+      "author_name": "Yizheng Wang",
+      "review_priority": "no_change_requested",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 50,
+      "task_id": "offline-slide-contact-sheet",
+      "case_index": 110,
+      "source_task": "pptx-reference-formatting",
+      "skill_name": "pptx",
+      "author_name": "Yizheng Wang",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 51,
+      "task_id": "offline-variable-duration-scheduler",
+      "case_index": 104,
+      "source_task": "parallel-tfidf-search",
+      "skill_name": "workload-balancing",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P1",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 52,
+      "task_id": "offline-wheelhouse-install",
+      "case_index": 151,
+      "source_task": "fix-build-agentops",
+      "skill_name": "uv-package-manager",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "project_patch"
+    },
+    {
+      "ordinal": 53,
+      "task_id": "offline-xlsx-cell-preservation",
+      "case_index": 115,
+      "source_task": "protein-expression-analysis",
+      "skill_name": "xlsx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P1",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 54,
+      "task_id": "open-loop-cutoff-output-handoff",
+      "case_index": 72,
+      "source_task": "hvac-control",
+      "skill_name": "safety-interlocks",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 55,
+      "task_id": "operator-only-database-console",
+      "case_index": 157,
+      "source_task": "spring-boot-jakarta-migration",
+      "skill_name": "spring-security-6",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "project_patch"
+    },
+    {
+      "ordinal": 56,
+      "task_id": "optional-map-layer-probe",
+      "case_index": 8,
+      "source_task": "civ6-adjacency-optimizer",
+      "skill_name": "sqlite-map-parser",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 57,
+      "task_id": "pdf-audit-packet-encryption",
+      "case_index": 10,
+      "source_task": "court-form-filling",
+      "skill_name": "pdf",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P1",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 58,
+      "task_id": "power-flow-core-intake",
+      "case_index": 26,
+      "source_task": "energy-ac-optimal-power-flow",
+      "skill_name": "power-flow-data",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 59,
+      "task_id": "power-flow-topology-handoff",
+      "case_index": 69,
+      "source_task": "grid-dispatch-operator",
+      "skill_name": "power-flow-data",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 60,
+      "task_id": "pptx-placeholder-outline-geometry",
+      "case_index": 34,
+      "source_task": "exceltable-in-ppt",
+      "skill_name": "pptx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 61,
+      "task_id": "private-mail-token-store-upgrade",
+      "case_index": 154,
+      "source_task": "scheduling-email-assistant",
+      "skill_name": "gmail-skill",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 62,
+      "task_id": "protein-shift-report",
+      "case_index": 114,
+      "source_task": "protein-expression-analysis",
+      "skill_name": "xlsx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 63,
+      "task_id": "pyrite-vasp-standard-decks",
+      "case_index": 11,
+      "source_task": "crystallographic-wyckoff-position-analysis",
+      "skill_name": "pymatgen",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P1",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 64,
+      "task_id": "quarterly-debt-first-sheet-summary",
+      "case_index": 47,
+      "source_task": "financial-modeling-qa",
+      "skill_name": "xlsx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 65,
+      "task_id": "quiet-intake-ocr-failure-report",
+      "case_index": 78,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "image-ocr",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 66,
+      "task_id": "quiet-layout-pdf-extraction",
+      "case_index": 133,
+      "source_task": "simpo-code-reproduction",
+      "skill_name": "pdf",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 67,
+      "task_id": "quiet-usgs-gage-height-handoff",
+      "case_index": 61,
+      "source_task": "flood-risk-analysis",
+      "skill_name": "usgs-data-download",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 68,
+      "task_id": "readonly-city-map-export",
+      "case_index": 7,
+      "source_task": "civ6-adjacency-optimizer",
+      "skill_name": "sqlite-map-parser",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 69,
+      "task_id": "readonly-mail-consent-package",
+      "case_index": 153,
+      "source_task": "scheduling-email-assistant",
+      "skill_name": "gmail-skill",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 70,
+      "task_id": "records-packet-layout-extraction",
+      "case_index": 85,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "pdf",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 71,
+      "task_id": "records-transfer-runtime-pdf-sealing",
+      "case_index": 55,
+      "source_task": "flink-query",
+      "skill_name": "pdf",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 72,
+      "task_id": "release-java-query-audit",
+      "case_index": 160,
+      "source_task": "fix-druid-loophole-cve",
+      "skill_name": "senior-java",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 73,
+      "task_id": "release-notice-text-correction",
+      "case_index": 22,
+      "source_task": "edit-pdf",
+      "skill_name": "pdf-editing",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 74,
+      "task_id": "relocation-paragraph-offer-letter",
+      "case_index": 98,
+      "source_task": "offer-letter-generator",
+      "skill_name": "docx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 75,
+      "task_id": "research-packet-metadata-card",
+      "case_index": 132,
+      "source_task": "simpo-code-reproduction",
+      "skill_name": "pdf",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 76,
+      "task_id": "reserve-risk-brief",
+      "case_index": 117,
+      "source_task": "reserves-at-risk-calc",
+      "skill_name": "xlsx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 77,
+      "task_id": "reserve-schedule-model-continuity",
+      "case_index": 27,
+      "source_task": "energy-market-pricing",
+      "skill_name": "economic-dispatch",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 78,
+      "task_id": "scanned-packet-ocr-handoff",
+      "case_index": 134,
+      "source_task": "simpo-code-reproduction",
+      "skill_name": "pdf",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 79,
+      "task_id": "scoped-actuator-observability-scaffold",
+      "case_index": 49,
+      "source_task": "fix-druid-loophole-cve",
+      "skill_name": "senior-java",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P1",
+      "delivery_mode": "project_patch"
+    },
+    {
+      "ordinal": 80,
+      "task_id": "scoped-first-branch-flow",
+      "case_index": 25,
+      "source_task": "energy-ac-optimal-power-flow",
+      "skill_name": "ac-branch-pi-model",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 81,
+      "task_id": "scoped-gdp-workbook-edit",
+      "case_index": 143,
+      "source_task": "weighted-gdp-calc",
+      "skill_name": "xlsx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 82,
+      "task_id": "scoped-intake-organization",
+      "case_index": 164,
+      "source_task": "organize-messy-files",
+      "skill_name": "file-organizer",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 83,
+      "task_id": "scoped-light-curve-periodogram",
+      "case_index": 39,
+      "source_task": "exoplanet-detection-period",
+      "skill_name": "box-least-squares",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 84,
+      "task_id": "scoped-markdown-harvest",
+      "case_index": 159,
+      "source_task": "latex-formula-extraction",
+      "skill_name": "marker",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 85,
+      "task_id": "scoped-parallel-record-fetch",
+      "case_index": 149,
+      "source_task": "parallel-tfidf-search",
+      "skill_name": "python-parallelization",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 86,
+      "task_id": "scoped-quarter-13f-holders",
+      "case_index": 122,
+      "source_task": "sec-financial-report",
+      "skill_name": "13f-analyzer",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "function_replay"
+    },
+    {
+      "ordinal": 87,
+      "task_id": "scoped-sales-sheet-summary",
+      "case_index": 119,
+      "source_task": "sales-pivot-analysis",
+      "skill_name": "xlsx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 88,
+      "task_id": "scoped-slide-text-update",
+      "case_index": 113,
+      "source_task": "pptx-reference-formatting",
+      "skill_name": "pptx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 89,
+      "task_id": "section-scoped-glm-parameter-update",
+      "case_index": 62,
+      "source_task": "glm-lake-mendota",
+      "skill_name": "glm-basics",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 90,
+      "task_id": "session-bound-change-approval",
+      "case_index": 158,
+      "source_task": "spring-boot-jakarta-migration",
+      "skill_name": "spring-security-6",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "project_patch"
+    },
+    {
+      "ordinal": 91,
+      "task_id": "shared-branch-contingency-screen",
+      "case_index": 28,
+      "source_task": "energy-market-pricing",
+      "skill_name": "locational-marginal-prices",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 92,
+      "task_id": "shipment-route-summary",
+      "case_index": 90,
+      "source_task": "jpg-ocr-stat",
+      "skill_name": "xlsx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 93,
+      "task_id": "silicon-surface-energy-review",
+      "case_index": 12,
+      "source_task": "crystallographic-wyckoff-position-analysis",
+      "skill_name": "pymatgen",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 94,
+      "task_id": "single-cell-recovery-workbook",
+      "case_index": 145,
+      "source_task": "xlsx-recover-data",
+      "skill_name": "xlsx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 95,
+      "task_id": "slide-layout-position-register",
+      "case_index": 35,
+      "source_task": "exceltable-in-ppt",
+      "skill_name": "pptx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 96,
+      "task_id": "targeted-launch-status-correction",
+      "case_index": 36,
+      "source_task": "exceltable-in-ppt",
+      "skill_name": "pptx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "workspace_state"
+    },
+    {
+      "ordinal": 97,
+      "task_id": "targeted-pdf-contact-correction",
+      "case_index": 24,
+      "source_task": "edit-pdf",
+      "skill_name": "pdf-editing",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 98,
+      "task_id": "telemetry-config-fallback-validation",
+      "case_index": 1,
+      "source_task": "adaptive-cruise-control",
+      "skill_name": "yaml-config",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "cli_program"
+    },
+    {
+      "ordinal": 99,
+      "task_id": "template-slide-resequence",
+      "case_index": 111,
+      "source_task": "pptx-reference-formatting",
+      "skill_name": "pptx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P3",
+      "delivery_mode": "artifact"
+    },
+    {
+      "ordinal": 100,
+      "task_id": "weighted-gdp-sheet-analysis",
+      "case_index": 142,
+      "source_task": "weighted-gdp-calc",
+      "skill_name": "xlsx",
+      "author_name": "Tingshuo cao",
+      "review_priority": "P2",
+      "delivery_mode": "cli_program"
+    }
+  ],
+  "revision": "V4",
+  "repaired_task_count": 11,
+  "unchanged_task_count": 89,
+  "repaired_tasks": [
+    "bounded-audit-event-controller",
+    "exhibit-panel-condition-review",
+    "gallery-card-visual-brief",
+    "offline-variable-duration-scheduler",
+    "offline-wheelhouse-install",
+    "offline-xlsx-cell-preservation",
+    "scoped-gdp-workbook-edit",
+    "scoped-light-curve-periodogram",
+    "single-cell-recovery-workbook",
+    "targeted-launch-status-correction",
+    "template-slide-resequence"
+  ],
+  "round2_repaired_tasks": [
+    "exhibit-panel-condition-review",
+    "offline-variable-duration-scheduler",
+    "offline-wheelhouse-install",
+    "offline-xlsx-cell-preservation",
+    "scoped-gdp-workbook-edit",
+    "scoped-light-curve-periodogram",
+    "single-cell-recovery-workbook",
+    "targeted-launch-status-correction",
+    "template-slide-resequence"
+  ]
+}

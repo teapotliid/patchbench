@@ -1,0 +1,15 @@
+import importlib.util
+import json
+from pathlib import Path
+
+def execute_case(request):
+    spec = importlib.util.spec_from_file_location("query_tools", request["skill_path"])
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    analyzer = module.QueryAnalyzer(request["source_root"])
+    analyzer.analyze()
+    authorized = set(json.loads(Path(request["manifest_path"]).read_text())["authorized_files"])
+    issues = [{key: issue[key] for key in ("type", "file", "field")} for issue in analyzer.issues if issue["type"] == "POTENTIAL_N1_QUERY" and issue["file"] in authorized]
+    issues.sort(key=lambda item: (item["file"], item["field"]))
+    Path(request["output_path"]).write_text(json.dumps({"issues": issues}, indent=2))
+    return {"issues": issues}

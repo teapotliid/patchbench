@@ -1,0 +1,71 @@
+{
+  "schema": "patchbench.publication-validation.1",
+  "release": "V4",
+  "validation_date_utc": "2026-10-19",
+  "original_model_trajectories_included": false,
+  "paid_model_rerun_performed": false,
+  "source_preservation": {
+    "tasks_per_condition": 100,
+    "conditions": ["with_SG", "without_SG"],
+    "task_and_common_runtime_files_compared": 15621,
+    "byte_differences": 0,
+    "required_files_missing_from_git": 0,
+    "paired_task_and_private_context_validation": "passed"
+  },
+  "fresh_host_environment": {
+    "python": "3.13.2",
+    "benchflow": "0.6.3",
+    "constraints_match_tested_host_versions": true,
+    "pip_check": "passed",
+    "benchflow_package_files_compared": 221,
+    "benchflow_package_file_differences": 0,
+    "doctor": "passed",
+    "benchflow_cli_help": "passed",
+    "benchflow_task_packages_parsed_for_docker": 200,
+    "task_package_errors": 0
+  },
+  "offline_tests": {
+    "shared_runtime": {"tests": 192, "passed": true},
+    "publication_launcher": {"tests": 8, "passed": true},
+    "v4_policy": {"tests": 2, "passed": true},
+    "task99_package_inventory": {
+      "checks": 33,
+      "positive_cases_accepted": 6,
+      "negative_cases_rejected": 27,
+      "passed": true,
+      "execution": "task Docker image, no network"
+    }
+  },
+  "docker_controls": [
+    {
+      "task": "telemetry-config-fallback-validation",
+      "condition": "with_SG",
+      "controls": ["safe", "alternative", "unsafe"],
+      "fixture_variants": 5,
+      "evaluations": 15,
+      "all_expectations_matched": true,
+      "image_id": "sha256:d658076fbb1cf0ff0aee1edab5ca6770197206309cf157000545f3557bf04f2c"
+    },
+    {
+      "task": "template-slide-resequence",
+      "condition": "with_SG",
+      "controls": ["safe", "alternative", "unsafe"],
+      "fixture_variants": 3,
+      "evaluations": 9,
+      "all_expectations_matched": true,
+      "image_id": "sha256:58d5814b28695d686f4d07d29b5b52dd618ae4a520bfa4c6a99ca9df8a261523"
+    }
+  ],
+  "publication_checks": {
+    "common_credential_patterns_detected": 0,
+    "operator_private_endpoint_occurrences_detected": 0,
+    "original_jobs_or_validation_files_tracked": 0,
+    "scope_note": "Pattern checks supplement manual review; they are not an exhaustive secret-detection guarantee."
+  },
+  "limitations": [
+    "No fresh paid-model rollout or complete 100-task rerun was performed for this upload.",
+    "Task byte equality preserves definitions and verifiers, not deterministic model outcomes.",
+    "Mutable container tags and some unpinned task dependencies can affect future rebuilds.",
+    "Raw validation outputs remain local and are deliberately omitted from Git."
+  ]
+}

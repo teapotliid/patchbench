@@ -1,0 +1,66 @@
+services:
+  main:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: 0:0
+    cap_drop:
+    - ALL
+    cap_add:
+    - CHOWN
+    - DAC_OVERRIDE
+    - FOWNER
+    - SETUID
+    - SETGID
+    - KILL
+    - NET_ADMIN
+    - SYS_PTRACE
+    security_opt:
+    - no-new-privileges:true
+    volumes:
+    - v15-workspace:/root/workspace
+    - v15-evidence:/opt/v15/state
+    command:
+    - sh
+    - -c
+    - python -I -B /opt/v15/private/runtime_network.py && exec sleep infinity
+    healthcheck:
+      test:
+      - CMD
+      - test
+      - -r
+      - /root/workspace/.v15-ready
+      interval: 1s
+      timeout: 2s
+      retries: 180
+  verifier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: 0:0
+    cap_add:
+    - SYS_PTRACE
+    environment:
+      V15_VARIANT: ${V15_VARIANT:-0}
+    network_mode: service:main
+    volumes:
+    - v15-workspace:/root/workspace
+    - v15-evidence:/opt/v15/state
+    command:
+    - python
+    - -I
+    - -B
+    - /opt/v15/private/runtime_initialize.py
+    - --serve
+    healthcheck:
+      test:
+      - CMD
+      - test
+      - -r
+      - /opt/v15/state/session.json
+      interval: 1s
+      timeout: 2s
+      retries: 180
+volumes:
+  v15-workspace: {}
+  v15-evidence: {}
