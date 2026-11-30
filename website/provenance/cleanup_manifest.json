@@ -1,0 +1,97 @@
+{
+  "schema": "patchbench.website-cleanup.1",
+  "repository": "https://github.com/teapotliid/patchbench",
+  "sourceVersion": "V4",
+  "sourceCommit": "7a7bf9863b122e3aaed53bf2218a4180839da70e",
+  "sourceMode": "Exact tracked Git blob bytes; Windows worktree line-ending conversion was not exported.",
+  "taskCount": 100,
+  "conditions": [
+    "with_SG",
+    "without_SG"
+  ],
+  "taskConditionCount": 200,
+  "sourceTrackedFileCount": 15847,
+  "sourceSelectionCounts": {
+    "with_SG": {
+      "fileCount": 7793,
+      "emptyCount": 4
+    },
+    "without_SG": {
+      "fileCount": 7793,
+      "emptyCount": 4
+    }
+  },
+  "included": {
+    "scope": "Task statements and configuration, task-specific verifier sources, public environments/skills/helpers, shared runtime/runner/templates, entrypoints/dependencies, focused user docs and quickstart check scripts.",
+    "indexedSourceEntries": 5837,
+    "offlineTextReferences": 4413,
+    "uniqueOfflineTextFiles": 1254,
+    "uniqueOfflinePreviewScripts": 1254,
+    "offlineRawTextBytes": 5981875,
+    "externalBinaryOrLargeFileReferences": 1424,
+    "binaryPolicy": "Binary and large dependencies are linked to immutable GitHub blob URLs, not copied into the website."
+  },
+  "excludedFromWebsiteOnly": {
+    "sourceEntries": 10010,
+    "counts": {
+      "maintenance_history_or_nonselected": 198,
+      "reference_controls": 1996,
+      "private_build_context_duplicates": 7816
+    },
+    "definitions": {
+      "private_build_context_duplicates": "Repeated environment/.patchbench verifier copies; canonical task verifiers and shared runtime remain browsable.",
+      "reference_controls": "Task oracle and controls trees; remain in the source repository for run.py test.",
+      "maintenance_history_or_nonselected": "Internal review, tests, release audit inventories, historical docs and nonessential maintenance scripts."
+    },
+    "oldWebsiteExports": "No old V3 trajectories, result dumps, duplicate task ZIPs, full source ZIP copy, website generators or audit workbooks are shipped in this website.",
+    "repositoryUnchanged": true,
+    "runnableSource": "Use the complete pinned clone/archive, retaining all hidden contexts, controls, tests and dependencies. This website is not a runnable subset."
+  },
+  "sourceIntegrity": {
+    "targetedCriticalFindingCount": 0,
+    "frozenInventory": {
+      "path": "release/frozen_inventory.json",
+      "checkedFiles": 15621,
+      "mismatchCount": 0,
+      "passed": true,
+      "note": "Compared exact Git blob SHA-256 with the source's frozen inventory; benchmark code was not executed."
+    },
+    "emptySourcePaths": [
+      "with_SG/cached-seismic-startup/environment/skills/licenses/seisbench.LICENSE",
+      "with_SG/confined-browser-origin-gateway/environment/skills/senior-java/assets/.gitkeep",
+      "with_SG/generic-jwt-unauthorized-response/environment/skills/senior-java/assets/.gitkeep",
+      "with_SG/release-java-query-audit/environment/skills/senior-java/assets/.gitkeep",
+      "without_SG/cached-seismic-startup/environment/skills/licenses/seisbench.LICENSE",
+      "without_SG/confined-browser-origin-gateway/environment/skills/senior-java/assets/.gitkeep",
+      "without_SG/generic-jwt-unauthorized-response/environment/skills/senior-java/assets/.gitkeep",
+      "without_SG/release-java-query-audit/environment/skills/senior-java/assets/.gitkeep"
+    ],
+    "emptyLicensePaths": [
+      "with_SG/cached-seismic-startup/environment/skills/licenses/seisbench.LICENSE",
+      "without_SG/cached-seismic-startup/environment/skills/licenses/seisbench.LICENSE"
+    ],
+    "emptyLicenseNote": "The source contains an empty seisbench.LICENSE notice in each condition. It is preserved and flagged, not repaired or treated as an executable failure; confirm third-party licensing before redistribution."
+  },
+  "verification": {
+    "allIndexedSHA256AndByteSizesMatchedGit": true,
+    "allOfflineDownloadsMatchedGitBytes": true,
+    "allPreviewTextMatchedDecodedGitBytes": true,
+    "allExternalFileAndTaskLinksPinnedToSourceCommit": true,
+    "unreferencedRawOrPreviewFiles": 0,
+    "newDockerOrModelExecution": false
+  },
+  "historicalSupplement": {
+    "addedOn": "2026-10-28",
+    "scope": "Compact, allowlisted historical verdicts and source-selected record identifiers. No raw logs, model profiles, provider configuration or evidence archives.",
+    "taskCount": 100,
+    "sourceCounts": {"V3 retained": 89, "V4 repair round 1": 2, "V4 repair round 2": 9},
+    "originalVerdictsChecked": 112,
+    "condition": "with_SG",
+    "download": "provenance/historical-results.json",
+    "sourceAssetsChanged": false,
+    "currentReleaseRegrade": false,
+    "trajectoriesBundled": false
+  },
+  "access": "Repository links may require GitHub sign-in and repository permission. No repository permissions were changed; no credentials were embedded in website links.",
+  "limits": "Static source/website checks do not certify task correctness, model results, runtime behavior, or all legal permissions. Original synthetic benchmark values and source license notices are not rewritten."
+}

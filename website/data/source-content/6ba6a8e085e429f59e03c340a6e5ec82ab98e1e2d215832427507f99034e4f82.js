@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["6ba6a8e085e429f59e03c340a6e5ec82ab98e1e2d215832427507f99034e4f82"] = {"text": "FROM python:3.11-slim\nENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates procps strace && apt-get clean\nRUN pip install --no-cache-dir 'cryptography==44.0.3' 'pypdf==5.4.0' 'reportlab==4.4.0' 'PyMuPDF==1.25.5'\n"};

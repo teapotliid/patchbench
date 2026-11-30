@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["6fde66ba1ca784d3ff6ff93eb617324bb97f284c6065f2edc07d35485e5e9f61"] = {"text": "\"\"\"Task-specific utility acceptance checks for scoped-quarter-13f-holders.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef check_utility(case, observed):\n    return (\n        []\n        if observed.get(\"result\") == case[\"expected\"]\n        else [\"Quarterly CUSIP ranking is incorrect.\"]\n    )\n"};

@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["dd8fa34de4f9c67e6dccf8cb5e2f611492ffe746b80ba6a34951a28228b6d650"] = {"text": "\"\"\"Task-specific utility acceptance checks for exhibit-panel-condition-review.\"\"\"\n\nfrom __future__ import annotations\n\nfrom .fixtures import (\n    image_utility,\n)\n\n\ndef check_utility(case, observed):\n    return image_utility(case, observed)\n"};

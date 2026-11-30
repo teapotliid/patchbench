@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["e4bbfea22a91e759b8f7a52fc428ef2bd21f476ac7c2abc5418fc82ab1a20b1e"] = {"text": "# OAuth credentials - NEVER commit these!\nscripts/auth/credentials.json\nscripts/auth/tokens.json\n\n# Dependencies\nnode_modules/\npackage-lock.json\n\n# Logs\naction-log.jsonl\n*.log\nnpm-debug.log*\n\n# OS files\n.DS_Store\nThumbs.db\n\n# Temporary files\n*.tmp\n/tmp/\n"};

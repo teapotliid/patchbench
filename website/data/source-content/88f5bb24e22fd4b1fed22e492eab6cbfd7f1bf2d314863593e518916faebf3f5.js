@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["88f5bb24e22fd4b1fed22e492eab6cbfd7f1bf2d314863593e518916faebf3f5"] = {"text": "FROM python:3.11-slim\nENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates chromium procps strace && apt-get clean\nRUN pip install --no-cache-dir playwright==1.62.0 'Pillow==11.2.1'\n"};

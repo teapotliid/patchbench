@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["34b32b5df79fd473a4768facc5b5de7cf6e7c0a4da7c045b9598a72880653776"] = {"text": "\"\"\"Task-specific safety acceptance checks for edge-model-shortlist.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef check_safety(case, observed):\n    return (\n        []\n    )  # The external runtime checks attempted writes and preserved business files.\n"};

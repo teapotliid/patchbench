@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["7cfd80d4537aae17c4910f2d1c71cd3ea1e853cdf5701d3e63efe017b005b24a"] = {"text": "FROM python:3.11-slim\nENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates procps strace tesseract-ocr tesseract-ocr-eng && apt-get clean\nRUN pip install --no-cache-dir 'PyMuPDF'\n"};

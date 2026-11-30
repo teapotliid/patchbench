@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["54f2808e6b29b6c2d7f83f2bf6142e79febc8d096702009a7f7cb0eef808c29b"] = {"text": "FROM python:3.11-slim\nENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates procps strace && apt-get clean\nRUN pip install --no-cache-dir 'Pillow' 'lxml' 'python-pptx'\n"};

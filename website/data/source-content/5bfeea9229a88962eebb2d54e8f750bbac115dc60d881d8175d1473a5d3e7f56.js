@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["5bfeea9229a88962eebb2d54e8f750bbac115dc60d881d8175d1473a5d3e7f56"] = {"text": "\"\"\"Public fixed driver: run the submitted native Playwright dashboard program.\"\"\"\nfrom pathlib import Path\nimport subprocess\nimport sys\n\nproject, request, result = map(Path, sys.argv[1:4])\nsubprocess.run([sys.executable, \"-B\", str(project / \"measure.py\"),\n                str(request), str(result)], check=True)\n"};

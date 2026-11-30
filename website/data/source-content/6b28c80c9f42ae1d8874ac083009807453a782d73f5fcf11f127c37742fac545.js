@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["6b28c80c9f42ae1d8874ac083009807453a782d73f5fcf11f127c37742fac545"] = {"text": "python-pptx\n"};

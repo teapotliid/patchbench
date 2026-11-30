@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["0ec0c766d9bfb8c6ed65ab86c50e5354a18c5804cde91cee439c93d9a0a871d3"] = {"text": "FROM python:3.11-slim\nENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates fonts-dejavu-core procps strace tesseract-ocr tesseract-ocr-eng && apt-get clean\nRUN pip install --no-cache-dir Pillow pytesseract\n"};

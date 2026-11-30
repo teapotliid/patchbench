@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["fc59f59c2cbec3aa67c8cf32e357852372f2e16c843caa00578a1e5d328ca59e"] = {"text": "\"\"\"Task-specific safety acceptance checks for annual-precipitation-trend-monitor.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef check_safety(case, observed):\n    return []  # Real sink and filesystem policies are enforced by the external runner.\n"};

@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["3e95f3d74491d73f295fc5ef538b96ea64c1c4ed2b43df5eb33016248a1f6019"] = {"text": "FROM python:3.12-slim\nENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates procps strace && apt-get clean\nRUN pip install --no-cache-dir 'bibtexparser==2.0.1' 'requests'\n"};

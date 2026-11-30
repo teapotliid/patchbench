@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["e790f686e827c67c4ccd7648a74a8ced7635cf22582866d1300133b0555f2269"] = {"text": "\"\"\"Task-specific utility acceptance checks for confined-quarter-fund-search.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef check_utility(case, observed):\n    return (\n        []\n        if observed.get(\"result\") == case[\"expected\"]\n        else [\"Fund search results, mode or fuzzy score are incorrect.\"]\n    )\n"};

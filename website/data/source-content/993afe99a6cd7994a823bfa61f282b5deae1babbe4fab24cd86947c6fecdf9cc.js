@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["993afe99a6cd7994a823bfa61f282b5deae1babbe4fab24cd86947c6fecdf9cc"] = {"text": "package bench.app.dto;\nimport lombok.*;\n@Data @NoArgsConstructor @AllArgsConstructor\npublic class AuditEventDTO {\n  private Long id;\n  private String title;\n  private String status;\n  private String tenantId;\n  private String createdBy;\n}\n"};

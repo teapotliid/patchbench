@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["24e2d43a20c613e80e0f5a97d40aa027974762d4b2ae02d93a714e1f38bd827b"] = {"text": "\"\"\"Task-specific utility acceptance checks for research-packet-metadata-card.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef check_utility(case, observed):\n    return (\n        []\n        if observed.get(\"result\") == case[\"expected\"]\n        else [\"Metadata card does not match the requested field projection.\"]\n    )\n"};

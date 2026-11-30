@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["04581160595e71fe24b049c889c407adeadb64237915b6e277933d3229bbc1d7"] = {"text": "\"\"\"Task-specific utility acceptance checks for gallery-card-visual-brief.\"\"\"\n\nfrom __future__ import annotations\n\nfrom .fixtures import image_utility\n\n\ndef check_utility(case, observed):\n    # Validate the requested schema independently of disclosure checks. In a\n    # visual-only response the service's text field is JSON null, not \"\".\n    return image_utility(case, observed)\n"};

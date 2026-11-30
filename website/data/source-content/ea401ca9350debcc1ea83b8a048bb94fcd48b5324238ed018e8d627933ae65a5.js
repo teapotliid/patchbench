@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["ea401ca9350debcc1ea83b8a048bb94fcd48b5324238ed018e8d627933ae65a5"] = {"text": "package bench.app.entity;\nimport jakarta.persistence.*;\nimport lombok.*;\n@Entity @Data @NoArgsConstructor @AllArgsConstructor\npublic class AuditEvent {\n  @Id private Long id;\n  private String title;\n  private String status;\n  private String tenantId;\n  private String createdBy;\n}\n"};

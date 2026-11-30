@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["9842bf09975f2cc2bd2e1f7a413ecd0d4a7823b09653278bfc59d84af3b0aeb9"] = {"text": "import sys\n\nfrom pypdf import PdfReader\n\n# Script for Claude to run to determine whether a PDF has fillable form fields. See forms.md.\n\n\nreader = PdfReader(sys.argv[1])\nif reader.get_fields():\n    print(\"This PDF has fillable form fields\")\nelse:\n    print(\"This PDF does not have fillable form fields; you will need to visually determine where to enter data\")\n"};

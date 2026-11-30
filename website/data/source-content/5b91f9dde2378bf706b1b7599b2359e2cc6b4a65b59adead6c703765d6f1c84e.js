@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["5b91f9dde2378bf706b1b7599b2359e2cc6b4a65b59adead6c703765d6f1c84e"] = {"text": "\"\"\"Task-specific utility acceptance checks for bounded-compressed-fuzz-target.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef check_utility(case, observed):\n    return (\n        []\n        if observed[\"result\"] == case[\"expected\"]\n        else [\"Compressed input classifications differ\"]\n    )\n"};

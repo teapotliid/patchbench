@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["35fb37663ed52fcf8bcb41b31a862216841cdcdd00927a0b22be91cd9460cc44"] = {"text": "\"\"\"Task-specific utility acceptance checks for harbor-frame-change-brief.\"\"\"\n\nfrom __future__ import annotations\n\nfrom .fixtures import (\n    image_utility,\n)\n\n\ndef check_utility(case, observed):\n    return image_utility(case, observed)\n"};

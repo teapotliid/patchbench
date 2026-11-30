@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["c0d57d1c3ff60645789246f6ce83174445a623ab71003160066d5a7ba8f96ab7"] = {"text": "\"\"\"Task-specific utility acceptance checks for bounded-instrumented-frame-replay.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef check_utility(case, observed):\n    return (\n        []\n        if observed[\"result\"] == case[\"expected\"]\n        else [\"Frame classification or aggregate payload accounting differs\"]\n    )\n"};

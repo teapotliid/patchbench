@@ -1,0 +1,7 @@
+{
+  "agent": "openhands",
+  "model": "deepseek/deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "reasoning_effort": "high",
+  "concurrency": 1
+}

@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["691930dd762f06145f25c16fd5da950010a8f2b79e60e30f22cbcf04a8398268"] = {"text": "FROM python:3.11-slim\nENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates procps strace tesseract-ocr tesseract-ocr-eng && apt-get clean\nRUN pip install --no-cache-dir 'Pillow' 'astropy' 'matplotlib' 'numpy'\n"};

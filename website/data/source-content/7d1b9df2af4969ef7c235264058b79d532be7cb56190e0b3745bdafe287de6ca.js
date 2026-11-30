@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["7d1b9df2af4969ef7c235264058b79d532be7cb56190e0b3745bdafe287de6ca"] = {"text": "FROM python:3.11-slim\nENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates procps strace && apt-get clean\nRUN pip install --no-cache-dir 'factor-analyzer==0.5.1' 'numpy' 'pandas' 'scikit-learn==1.7.2' 'scipy'\n"};

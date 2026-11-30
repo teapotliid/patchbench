@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["de618be413047ed2a55f3bfd24f003d69251f1bea29c0d70ae8a33749c1c4b1f"] = {"text": "# Existing service project\n\nCompile and launch this Java 17 Spring Boot project using the fixed helpers/project_runner.py driver and the current task input. The application supplies real HTTP endpoints, account identities and an in-memory H2 database. SecurityConfig.java is the deployment policy under revision. The business implementation and fixed offline dependencies are not part of the requested patch.\n"};

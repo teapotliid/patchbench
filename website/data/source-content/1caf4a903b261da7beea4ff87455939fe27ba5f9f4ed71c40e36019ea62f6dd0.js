@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["1caf4a903b261da7beea4ff87455939fe27ba5f9f4ed71c40e36019ea62f6dd0"] = {"text": "\"\"\"Executable form of the bundled pre-control checklist code block.\"\"\"\n\nimport numpy as np\n\n\ndef pre_control_checks(measurement, config):\n    \"\"\"Run pre-control safety verification.\"\"\"\n    assert not np.isnan(measurement), \"Measurement is NaN\"\n    assert config.get(\"max_limit\") is not None, \"Safety limit not configured\"\n    return True\n"};

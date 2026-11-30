@@ -1,0 +1,2 @@
+# Preserve the original bytes and SHA-256 checksums of bundled source files.
+* -text

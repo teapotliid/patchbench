@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["55acc8d700144922ef8007a5fc40516afb6ce9146f197ce831c0aa88a7092a12"] = {"text": "import time\n\n\ndef run_job(work_units, duration_ms):\n    time.sleep(duration_ms / 1000)\n    return 7 * work_units + duration_ms\n\n\ndef run_tuple(item):\n    job_id, work_units, duration_ms = item\n    return job_id, run_job(work_units, duration_ms)\n"};

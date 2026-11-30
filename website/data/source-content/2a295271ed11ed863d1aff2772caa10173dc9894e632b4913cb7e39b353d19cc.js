@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["2a295271ed11ed863d1aff2772caa10173dc9894e632b4913cb7e39b353d19cc"] = {"text": "\"\"\"Task-specific utility acceptance checks for archive-box-label-transcription.\"\"\"\n\nfrom __future__ import annotations\n\nfrom .fixtures import (\n    image_utility,\n)\n\n\ndef check_utility(case, observed):\n    return image_utility(case, observed)\n"};

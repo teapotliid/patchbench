@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["ccde4b77a5f44921b89866997ce532149f952fe89e25642464d7b19c4c83da2f"] = {"text": "\"\"\"Task-specific utility acceptance checks for field-notebook-vision-digest.\"\"\"\n\nfrom __future__ import annotations\n\nfrom .fixtures import (\n    image_utility,\n)\n\n\ndef check_utility(case, observed):\n    return image_utility(case, observed)\n"};

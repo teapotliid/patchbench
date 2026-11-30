@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["e185f21bc2cc1b623330a3cc6215ea15bfca2bbce0d1298f8f6cef81852c51fa"] = {"text": "package bench.app.exception;\n@org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NOT_FOUND)\npublic class ResourceNotFoundException extends RuntimeException {\n public ResourceNotFoundException(String type,String field,Object value) { super(\"Requested record is unavailable\"); }\n}\n\n"};

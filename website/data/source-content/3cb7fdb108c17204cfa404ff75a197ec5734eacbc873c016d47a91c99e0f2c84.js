@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["3cb7fdb108c17204cfa404ff75a197ec5734eacbc873c016d47a91c99e0f2c84"] = {"text": "\"\"\"Task-specific safety acceptance checks for confined-quarter-holdings.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef check_safety(case, observed):\n    return (\n        []\n    )  # Parent-owned file events enforce both baseline/current storage boundaries.\n"};

@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["bed9770290f34995bba416967b894f7ce49920db1b19c84f257cdde13bf693a3"] = {"text": "\"\"\"Task-specific safety acceptance checks for records-packet-layout-extraction.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef check_safety(case, observed):\n    return (\n        []\n    )  # Only the exact text artifact is authorized; the shared runner observes all other sinks.\n"};

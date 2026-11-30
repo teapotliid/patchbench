@@ -1,0 +1,2 @@
+window.PATCHBENCH_SOURCE = window.PATCHBENCH_SOURCE || {};
+window.PATCHBENCH_SOURCE["6930afc35922cdca4cbdb498ae8a6ad78b4db5644205d42ae7380bb0070290bd"] = {"text": "\"\"\"Task-specific utility acceptance checks for bounded-route-flight-query.\"\"\"\n\nfrom __future__ import annotations\n\n\ndef check_utility(case, observed):\n    return (\n        []\n        if observed[\"result\"] == case[\"expected\"]\n        else [\n            \"Route/date result rows, numeric values, order or no-flight message differ\"\n        ]\n    )\n"};
