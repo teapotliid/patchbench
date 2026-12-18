@@ -263,4 +263,8 @@ python -B scripts/review_v4_round3.py --check
 
 **Provenance:** Detailed documentation of the release scope and runtime architecture is available in [release scope](docs/release.md) and [runtime design](docs/runtime.md). Some internal metadata fields, audit ordinals, and historical scripts retain earlier internal revision labels (`V3`/`V4`/`V15`) as provenance — always select tasks by slug (`python run.py list`).
 
-**Limitations:** Finite fixtures and behavioral checks detect specified violations under documented conditions rather than certifying general security. Nondeterministic model sampling, provider changes, mutable Docker base tags, and unpinned task dependencies can affect future runs; record your model configuration and tested image IDs for comparisons. Bundled skills and dependencies retain their third-party notices — review them before redistribution.
+### Limitations
+
+- **Scoped evaluation, not security certification:** Finite fixtures and behavioral verifiers detect specified boundary violations under documented conditions rather than certifying general security.
+- **Run-to-run variability:** Nondeterministic model sampling, provider updates, mutable Docker base tags, and unpinned task dependencies can affect future scores. Record your exact model configuration and tested Docker image IDs for fair comparisons.
+- **Third-party notices:** Bundled skills and task dependencies retain their original third-party licenses and notices; review them before redistribution.
