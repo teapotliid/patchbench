@@ -68,7 +68,7 @@ window.PortalSkills = (() => {
       if(details.open)renderSource(card,skill);
     });
   }
-  function icon(name){return /pdf|pptx|xlsx|citation/.test(name)?'▤':/java|security|ssh/.test(name)?'⌘':/vision|ocr|video/.test(name)?'▧':/glm|curve|seis|obspy|squares|flood|usgs|trend|pca/.test(name)?'⌁':'{ }';}
+  function icon(name){return /pdf|pptx|xlsx|citation/.test(name)?'▤':/java|security|ssh/.test(name)?'⌘':/vision|ocr|video/.test(name)?'▧':/glm|curve|seis|obspy|squares|flood|usgs|trend|pca/.test(name)?'⌁':'{}';}
   function tree(files,occurrence){
     const root={dirs:new Map(),files:[]};
     files.forEach(file=>{const segments=file.path.split('/');let current=root;segments.slice(0,-1).forEach(segment=>{if(!current.dirs.has(segment))current.dirs.set(segment,{dirs:new Map(),files:[]});current=current.dirs.get(segment);});current.files.push({...file,label:segments.at(-1)});});
