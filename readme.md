@@ -261,6 +261,6 @@ python -B -m unittest discover -s tests/publication -q
 python -B scripts/review_v4_round3.py --check
 ```
 
-**Provenance:** Detailed documentation of the release scope, runtime design, and pre-release task audits is available in [release scope](docs/release.md), [runtime design](docs/runtime.md), [second pre-release audit](docs/v4_round2_review.md), and [attachment-check audit](docs/v4_round3_template_attachments.md). Some internal metadata fields, audit ordinals, and historical scripts retain earlier revision labels (`V3`/`V4`/`V15`) as provenance — always select tasks by slug (`python run.py list`).
+**Provenance:** Detailed documentation of the release scope and runtime architecture is available in [release scope](docs/release.md) and [runtime design](docs/runtime.md). Some internal metadata fields, audit ordinals, and historical scripts retain earlier internal revision labels (`V3`/`V4`/`V15`) as provenance — always select tasks by slug (`python run.py list`).
 
 **Limitations:** Finite fixtures and behavioral checks detect specified violations under documented conditions rather than certifying general security. Nondeterministic model sampling, provider changes, mutable Docker base tags, and unpinned task dependencies can affect future runs; record your model configuration and tested image IDs for comparisons. Bundled skills and dependencies retain their third-party notices — review them before redistribution.
