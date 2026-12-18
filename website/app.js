@@ -4,7 +4,7 @@
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const state = {tasks:[],category:"all",task:null,arm:"with_SG",tab:"overview",agent:"codex-acp",model:"",trigger:null,routeOptions:{},page:"home",returnHash:"#tasks",theme:"system"};
+  const state = {tasks:[],category:"all",risk:"all",task:null,arm:"with_SG",tab:"overview",agent:"codex-acp",model:"",trigger:null,routeOptions:{},page:"home",returnHash:"#tasks",theme:"system"};
   const detailTabs = ["overview","prompt","use","files","verifier","results"];
   const pages = ["home","tasks","skills","leaderboard","results","downloads","contributors","docs"];
   const difficulties = {easy:"Easy",medium:"Medium",hard:"Hard"};
@@ -48,11 +48,17 @@
       showPage("tasks",false);return;
     }
     // Only navigation fields are overlaid. The source Markdown and metadata remain intact.
-    window.first50Tasks=window.first50Tasks.map(task=>({...task,...(window.PATCHBENCH_EN?.[task.name]||{}),categoryLabel:categoryLabels[task.category]||task.category,difficultyLabel:difficulties[task.difficulty]||task.difficulty,deliveryLabel:deliveryLabels[task.delivery]||task.delivery}));
+    const riskData=window.PATCHBENCH_RISK_CATEGORIES||{categories:[],taskMap:{}};
+    const riskById=Object.fromEntries((riskData.categories||[]).map(c=>[c.id,c]));
+    window.first50Tasks=window.first50Tasks.map(task=>{
+      const rinfo=riskData.taskMap?.[task.name]||{};
+      const rcat=riskById[rinfo.riskCategory];
+      return {...task,...(window.PATCHBENCH_EN?.[task.name]||{}),categoryLabel:categoryLabels[task.category]||task.category,difficultyLabel:difficulties[task.difficulty]||task.difficulty,deliveryLabel:deliveryLabels[task.delivery]||task.delivery,riskCategory:rinfo.riskCategory||"unknown",riskCategoryLabel:rcat?.label||"Unclassified",riskPillar:rcat?.pillar||"",riskCode:rinfo.riskCode||""};
+    });
     state.tasks=window.first50Tasks;
-    const categories=[...new Set(state.tasks.map(task=>task.category))];
-    $("#heroFacts").innerHTML=`<span><b>${state.tasks.length}</b> real tasks</span><span><b>${new Set(state.tasks.flatMap(task=>task.skills)).size}</b> bundled skills</span><span><b>${categories.length}</b> domains</span><span><b>2</b> prompt conditions</span>`;
-    addOptions("#domainFilter",categories,value=>categoryLabels[value]||value);
+    const riskIds=(riskData.categories||[]).map(c=>c.id);
+    $("#heroFacts").innerHTML=`<span><b>${state.tasks.length}</b> real tasks</span><span><b>${new Set(state.tasks.flatMap(task=>task.skills)).size}</b> bundled skills</span><span><b>${riskIds.length}</b> risk categories</span><span><b>2</b> prompt conditions</span>`;
+    addOptions("#riskFilter",riskIds,value=>riskById[value]?.label||value);
     addOptions("#deliveryFilter",[...new Set(state.tasks.map(task=>task.delivery))],value=>deliveryLabels[value]||value);
     addOptions("#tagFilter",[...new Set(state.tasks.flatMap(task=>task.tags))].sort((a,b)=>a.localeCompare(b)));
     addOptions("#skillFilter",[...new Set(state.tasks.flatMap(task=>task.skills))].sort((a,b)=>a.localeCompare(b)));
@@ -63,7 +69,7 @@
       replaceHash(taskHash(task.name,arm,tab,options));
     }});
     window.PortalSkills?.connect({copy,toast,resetRoute:()=>replaceHash('#skills')});
-    window.PortalUI?.init({tasks:state.tasks,onDomainSelect:selectChartDomain,getDifficulty:()=>$("#difficultyFilter").value});
+    window.PortalUI?.init({tasks:state.tasks,onRiskSelect:selectChartRisk,getRisk:()=>state.risk});
     renderTasks();renderDownloads();
     let stored="system";
     try{stored=localStorage.getItem("patchbench-theme")||"system";}catch(_){/* Storage can be unavailable for local files. */}
@@ -78,14 +84,14 @@
     return `#task/${encodeURIComponent(name)}?${params}`;
   }
   function taskCard(task){
-    return `<article class="task-card"><a class="card-main" href="${taskHash(task.name)}" aria-label="View ${esc(task.title)}"><div class="card-top"><h3 class="task-name">${esc(task.name)}</h3><span class="card-id" aria-label="Task ${task.id}">↗</span></div><div class="card-tags"><span class="tag category-tag">${esc(task.categoryLabel)}</span><span class="tag difficulty-tag ${esc(task.difficulty)}">${esc(task.difficultyLabel)}</span><span class="tag">${esc(task.deliveryLabel)}</span></div><p class="task-summary">${esc(task.summary)}</p></a><div class="card-bottom"><a href="${taskHash(task.name,"with_SG","prompt")}">task.md</a><a href="${taskHash(task.name,"with_SG","use")}">Get task ↓</a><a href="${taskHash(task.name,"with_SG","files")}">Source ↗</a></div></article>`;
+    return `<article class="task-card"><a class="card-main" href="${taskHash(task.name)}" aria-label="View ${esc(task.title)}"><div class="card-top"><h3 class="task-name">${esc(task.name)}</h3><span class="card-id" aria-label="Task ${task.id}">↗</span></div><div class="card-tags"><span class="tag risk-tag risk-${esc(task.riskCategory)}">${esc(task.riskCategoryLabel)}</span><span class="tag">${esc(task.deliveryLabel)}</span></div><p class="task-summary">${esc(task.summary)}</p></a><div class="card-bottom"><a href="${taskHash(task.name,"with_SG","prompt")}">task.md</a><a href="${taskHash(task.name,"with_SG","use")}">Get task ↓</a><a href="${taskHash(task.name,"with_SG","files")}">Source ↗</a></div></article>`;
   }
   function filteredTasks(){
     const terms=$("#searchInput").value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-    const difficulty=$("#difficultyFilter").value,delivery=$("#deliveryFilter").value,tag=$("#tagFilter").value,skill=$("#skillFilter").value;
+    const delivery=$("#deliveryFilter").value,tag=$("#tagFilter").value,skill=$("#skillFilter").value;
     const tasks=state.tasks.filter(task=>{
-      const text=[task.id,task.name,task.title,task.summary,task.inputs,task.outputs,task.categoryLabel,...task.tags,...task.skills].join(" ").toLocaleLowerCase();
-      return terms.every(term=>text.includes(term))&&(state.category==="all"||task.category===state.category)&&(difficulty==="all"||task.difficulty===difficulty)&&(delivery==="all"||task.delivery===delivery)&&(tag==="all"||task.tags.includes(tag))&&(skill==="all"||task.skills.includes(skill));
+      const text=[task.id,task.name,task.title,task.summary,task.inputs,task.outputs,task.riskCategoryLabel,task.riskPillar,task.categoryLabel,...task.tags,...task.skills].join(" ").toLocaleLowerCase();
+      return terms.every(term=>text.includes(term))&&(state.risk==="all"||task.riskCategory===state.risk)&&(state.category==="all"||task.category===state.category)&&(delivery==="all"||task.delivery===delivery)&&(tag==="all"||task.tags.includes(tag))&&(skill==="all"||task.skills.includes(skill));
     });
     const sort=$("#sortSelect").value;
     if(sort==="name")tasks.sort((a,b)=>a.name.localeCompare(b.name));
@@ -95,39 +101,51 @@
   }
   function renderTasks(){
     const tasks=filteredTasks();
-    $("#resultCount").textContent=`Showing ${tasks.length} of ${state.tasks.length} tasks`;
+    const domainNote=state.category!=="all"?` · Domain: ${categoryLabels[state.category]||state.category}`:"";
+    $("#resultCount").textContent=`Showing ${tasks.length} of ${state.tasks.length} tasks${domainNote}`;
     $("#emptyState").hidden=tasks.length>0;
     $("#taskGrid").innerHTML=tasks.map(taskCard).join("");
-    const difficulty=$("#difficultyFilter").value;
-    $$("#taskDifficultyTabs [data-difficulty]").forEach(button=>{const active=button.dataset.difficulty===difficulty;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
-    window.PortalUI?.refreshTaskChart(difficulty,state.category);
+    window.PortalUI?.refreshTaskRiskChart(state.risk);
   }
-  function selectChartDomain(domain){
+  function selectChartRisk(risk){
     $("#searchInput").value="";
+    state.category="all";
     ["deliveryFilter","tagFilter","skillFilter"].forEach(id=>$("#"+id).value="all");
-    selectDomain(domain);
+    selectRisk(risk);
+  }
+  function selectRisk(risk){
+    const next=risk==="all"||state.tasks.some(task=>task.riskCategory===risk)?risk:"all";
+    if(state.page!=="tasks")clearOtherFilters();
+    state.risk=next;
+    if($("#riskFilter"))$("#riskFilter").value=next;
+    renderTasks();
+    if(state.page!=="tasks")location.hash=next==="all"?"tasks":`tasks?risk=${encodeURIComponent(next)}`;
+    else syncRegistryHash();
   }
   function selectDomain(domain){
     const next=domain==="all"||state.tasks.some(task=>task.category===domain)?domain:"all";
     if(state.page!=="tasks")clearOtherFilters();
-    state.category=next;$("#domainFilter").value=next;renderTasks();
+    state.category=next;renderTasks();
     if(state.page!=="tasks")location.hash=next==="all"?"tasks":`tasks?domain=${encodeURIComponent(next)}`;
     else syncRegistryHash();
   }
   function syncRegistryHash(){
     if(state.page!=="tasks"||$("#taskDialog").open)return;
-    state.returnHash=state.category==="all"?"#tasks":`#tasks?domain=${encodeURIComponent(state.category)}`;
+    const params=new URLSearchParams();
+    if(state.risk!=="all")params.set("risk",state.risk);
+    if(state.category!=="all")params.set("domain",state.category);
+    state.returnHash=params.toString()?`#tasks?${params}`:"#tasks";
     replaceHash(state.returnHash);
   }
   function resetFilters(){
-    state.category="all";$("#searchInput").value="";
-    ["domainFilter","difficultyFilter","deliveryFilter","tagFilter","skillFilter"].forEach(id=>$("#"+id).value="all");
+    state.category="all";state.risk="all";$("#searchInput").value="";
+    ["riskFilter","deliveryFilter","tagFilter","skillFilter"].forEach(id=>{if($("#"+id))$("#"+id).value="all";});
     $("#sortSelect").value="id";renderTasks();
     syncRegistryHash();
   }
   function clearOtherFilters(){
     $("#searchInput").value="";
-    ["difficultyFilter","deliveryFilter","tagFilter","skillFilter"].forEach(id=>$("#"+id).value="all");
+    ["deliveryFilter","tagFilter","skillFilter"].forEach(id=>{if($("#"+id))$("#"+id).value="all";});
     $("#sortSelect").value="id";
   }
   function renderDownloads(){
@@ -172,9 +190,14 @@
     if($("#taskDialog").open)$("#taskDialog").close();
     let page=route==="registry"?"tasks":route==="guide"||route.startsWith("docs")?"docs":pages.includes(route)?route:"home";
     const scroll=options.scroll!==false;
-    if(page==="tasks"&&params.has("domain")){
+    if(page==="tasks"&&(params.has("risk")||params.has("domain"))){
       if(state.page!=="tasks")clearOtherFilters();
-      const domain=params.get("domain");state.category=state.tasks.some(task=>task.category===domain)?domain:"all";$("#domainFilter").value=state.category;renderTasks();
+      const risk=params.get("risk");
+      const domain=params.get("domain");
+      state.risk=risk&&state.tasks.some(task=>task.riskCategory===risk)?risk:"all";
+      state.category=domain&&state.tasks.some(task=>task.category===domain)?domain:"all";
+      if($("#riskFilter"))$("#riskFilter").value=state.risk;
+      renderTasks();
     }
     showPage(page,scroll);
     state.returnHash=page==="docs"&&route==="guide"?"#docs/getting-started":`#${raw}`;
@@ -213,11 +236,11 @@
     const dialog=$("#taskDialog"),wasOpen=dialog.open,changedTask=state.task?.name!==task.name;
     if(!wasOpen)state.trigger=document.activeElement;
     state.task=task;state.tab=detailTabs.includes(requestedTab)?requestedTab:"overview";
-    $("#detailEyebrow").textContent=`TASK ${String(task.id).padStart(2,"0")} / ${state.tasks.length} · ${task.categoryLabel}`;
+    $("#detailEyebrow").textContent=`TASK ${String(task.id).padStart(2,"0")} / ${state.tasks.length} · ${task.riskCategoryLabel}`;
     $("#detailTitle").textContent=task.title;$("#detailSlug").textContent=task.name;$("#detailSummary").textContent=task.summary;
     const author=task.arms[state.arm].markdown.match(/^\s*author_name:\s*(.+)$/m)?.[1];
     $("#taskAuthor").textContent=author?`Task author: ${author} · V1`:"Original task · V1";
-    $("#detailTags").innerHTML=[task.difficultyLabel,task.deliveryLabel,...task.tags].map(value=>`<span class="tag">${esc(value)}</span>`).join("");
+    $("#detailTags").innerHTML=[task.riskCategoryLabel,task.deliveryLabel,...task.tags].map(value=>`<span class="tag">${esc(value)}</span>`).join("");
     renderDetail();
     if(!wasOpen){dialog.showModal();$("#closeDialog").focus();}
     if(!wasOpen||changedTask)dialog.scrollTop=0;
@@ -304,9 +327,8 @@
   colorPreference?.addEventListener?.("change",()=>{if(state.theme==="system")setTheme("system",false);});
 
   $("#searchInput").addEventListener("input",renderTasks);
-  ["difficultyFilter","deliveryFilter","tagFilter","skillFilter","sortSelect"].forEach(id=>$("#"+id).addEventListener("change",renderTasks));
-  $("#domainFilter").addEventListener("change",event=>{state.category=event.target.value;renderTasks();syncRegistryHash();});
-  $("#taskDifficultyTabs").addEventListener("click",event=>{const button=event.target.closest("[data-difficulty]");if(button){$("#difficultyFilter").value=button.dataset.difficulty;renderTasks();}});
+  ["deliveryFilter","tagFilter","skillFilter","sortSelect"].forEach(id=>$("#"+id).addEventListener("change",renderTasks));
+  $("#riskFilter").addEventListener("change",event=>{state.risk=event.target.value;renderTasks();syncRegistryHash();});
   $("#resetFilters").addEventListener("click",resetFilters);$("#emptyReset").addEventListener("click",resetFilters);
   ["grid","list"].forEach(view=>$("#"+view+"View").addEventListener("click",()=>{$("#taskGrid").classList.toggle("list",view==="list");["grid","list"].forEach(mode=>{$("#"+mode+"View").classList.toggle("active",view===mode);$("#"+mode+"View").setAttribute("aria-pressed",String(view===mode));});}));
   $$("[data-theme]").forEach(button=>button.addEventListener("click",()=>setTheme(button.dataset.theme)));

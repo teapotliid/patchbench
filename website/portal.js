@@ -1,56 +1,86 @@
-/* Catalog charts, benchmark leaderboard, and a separate historical collection. */
+/* Catalog charts, primary risk category breakdown, benchmark leaderboard, and per-task archive. */
 window.PortalUI = (() => {
   const e = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const q = s => document.querySelector(s);
   const domainLabels = {'software-engineering':'Software Engineering','natural-science':'Natural Science','finance-economics':'Finance & Economics','office-white-collar':'Office & White Collar','data-processing':'Data Processing','document-processing':'Document Processing'};
-  let config={}, difficulty='all', condition='with_SG', homeCondition='with_SG';
+  let config={}, selectedRisk='all', riskView='both', condition='with_SG', homeCondition='with_SG';
   const domainLabel=id=>domainLabels[id]||id.replace(/-/g,' ');
   function domains(tasks){
     const present=new Set(config.tasks.map(task=>task.category));
     const ids=[...Object.keys(domainLabels).filter(id=>present.has(id)),...Array.from(present).filter(id=>!domainLabels[id])];
     return ids.map(id=>({id,label:domainLabel(id),value:tasks.filter(t=>t.category===id).length}));
   }
-  function radar(container,{domains:items,max,color='#699bca',showCounts=false,onInspect=()=>{},onSelect=()=>{}}){
+  function radar(container,{domains:items,max,color='#699bca',showCounts=false,ariaLabel='Task counts',onInspect=()=>{},onSelect=()=>{}}){
+    if(!container)return;
     const top = max||Math.max(4,Math.ceil(Math.max(...items.map(d=>d.value),1)/4)*4);
-    const cx=300,cy=230,radius=155,n=items.length;
+    const cx=300,cy=230,radius=150,n=items.length;
     const point=(i,r)=>[cx+Math.cos(-Math.PI/2+i*2*Math.PI/n)*r,cy+Math.sin(-Math.PI/2+i*2*Math.PI/n)*r];
     const points=r=>items.map((_,i)=>point(i,r).join(',')).join(' ');
-    let svg=`<svg viewBox="0 0 600 470" aria-label="Task counts by domain" role="group">`;
+    let svg=`<svg viewBox="0 0 600 470" aria-label="${e(ariaLabel)}" role="group">`;
     for(let ring=1;ring<=4;ring++){svg+=`<polygon points="${points(radius*ring/4)}" fill="none" stroke="var(--line)"/><text class="radar-tick" x="${cx+7}" y="${cy-radius*ring/4-5}">${top*ring/4}</text>`;}
     items.forEach((d,i)=>{const p=point(i,radius);svg+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="var(--line)"/>`;});
     svg+=`<polygon points="${items.map((d,i)=>point(i,radius*d.value/top).join(',')).join(' ')}" fill="${color}" fill-opacity=".12" stroke="${color}" stroke-width="2.5"/>`;
-    items.forEach((d,i)=>{const p=point(i,radius*d.value/top),label=point(i,radius+43),words=d.label.split(' '),half=Math.ceil(words.length/2),lines=d.label.length>20?[words.slice(0,half).join(' '),words.slice(half).join(' ')]:[d.label];svg+=`<g class="radar-axis" tabindex="0" role="button" data-domain="${e(d.id)}" aria-label="${e(d.label)}: ${d.value}. Select to filter"><title>${e(d.label)}: ${d.value}</title><circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${color}"/><text x="${label[0]}" y="${label[1]}" text-anchor="middle">${lines.map((line,j)=>`<tspan x="${label[0]}" dy="${j?16:0}">${e(line)}</tspan>`).join('')}${showCounts?`<tspan class="radar-count" x="${label[0]}" dy="17">${d.value} tasks</tspan>`:''}</text><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="transparent"/></g>`;});
+    items.forEach((d,i)=>{const p=point(i,radius*d.value/top),label=point(i,radius+46),words=d.label.split(' '),half=Math.ceil(words.length/2),lines=d.label.length>18?[words.slice(0,half).join(' '),words.slice(half).join(' ')]:[d.label];svg+=`<g class="radar-axis" tabindex="0" role="button" data-axis="${e(d.id)}" aria-label="${e(d.label)}: ${d.value} tasks. Select to filter"><title>${e(d.label)}: ${d.value} tasks</title><circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${color}"/><text x="${label[0]}" y="${label[1]}" text-anchor="middle">${lines.map((line,j)=>`<tspan x="${label[0]}" dy="${j?16:0}">${e(line)}</tspan>`).join('')}${showCounts?`<tspan class="radar-count" x="${label[0]}" dy="17">${d.value} tasks</tspan>`:''}</text><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="transparent"/></g>`;});
     container.innerHTML=svg+'</svg>';
-    container.querySelectorAll('[data-domain]').forEach(el=>{el.addEventListener('mouseenter',()=>onInspect(el.dataset.domain));el.addEventListener('focus',()=>onInspect(el.dataset.domain));el.addEventListener('click',()=>onSelect(el.dataset.domain));el.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();const id=el.dataset.domain;onSelect(id);[...container.querySelectorAll('[data-domain]')].find(node=>node.dataset.domain===id)?.focus();}});});
+    container.querySelectorAll('[data-axis]').forEach(el=>{el.addEventListener('mouseenter',()=>onInspect(el.dataset.axis));el.addEventListener('focus',()=>onInspect(el.dataset.axis));el.addEventListener('click',()=>onSelect(el.dataset.axis));el.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();const id=el.dataset.axis;onSelect(id);[...container.querySelectorAll('[data-axis]')].find(node=>node.dataset.axis===id)?.focus();}});});
   }
-  function taskDomainDetail(id){
-    const all=config.tasks.filter(t=>id==='all'||t.category===id),visible=all.filter(t=>difficulty==='all'||t.difficulty===difficulty);
-    const host=q('#taskDomainInspection');if(!host)return;
-    host.innerHTML=`<p><strong>${id==='all'?'All domains':e(domainLabel(id))}</strong> · ${visible.length} of ${config.tasks.length} total tasks${difficulty==='all'?'':` · ${e(difficulty)} only`}</p><button class="button secondary domain-filter-action" id="selectTaskDomain">Show ${visible.length} tasks →</button>`;
-    q('#selectTaskDomain').onclick=event=>{const keyboard=event.detail===0;selectDomain(id);if(keyboard)q('#selectTaskDomain')?.focus();};
+  function formatPair(obj,decimals=1){
+    if(!obj)return '—';
+    const fmt=v=>decimals===0?String(v):Number(v).toFixed(decimals);
+    if(riskView==='with_SG')return fmt(obj.with_SG);
+    if(riskView==='without_SG')return fmt(obj.without_SG);
+    return `${fmt(obj.with_SG)} / ${fmt(obj.without_SG)}`;
   }
-  function selectDomain(id){config.onDomainSelect?.(id);q('#registry')?.scrollIntoView({behavior:'smooth',block:'start'});}
-  function refreshTaskChart(value='all',domain='all'){
-    difficulty=value;
-    const selected=config.tasks.filter(t=>value==='all'||t.difficulty===value);
-    const items=domains(selected),total=config.tasks.length;
-    const top=Math.max(4,Math.ceil(Math.max(...domains(config.tasks).map(d=>d.value),1)/4)*4);
-    radar(q('#taskDomainRadar'),{domains:items,max:top,color:'#d7af65',showCounts:true,onInspect:taskDomainDetail,onSelect:selectDomain});
-    q('#taskDomainDetail').innerHTML=`<div class="domain-detail-title"><div><span class="eyebrow">COLLECTION BREAKDOWN</span><h3>${selected.length} of ${total} tasks</h3></div><button class="text-button" id="showAllDomains">All domains →</button></div><div class="domain-table-head"><span>Domain</span><span>Tasks</span><span>Share of ${total}</span></div><div class="domain-count-list">${items.slice().sort((a,b)=>b.value-a.value||a.label.localeCompare(b.label)).map(item=>`<button class="domain-count-row${domain===item.id?' active':''}" data-domain-row="${e(item.id)}" aria-pressed="${domain===item.id}"><span class="domain-row-label">${e(item.label)}<span class="bar-track"><span style="width:${total?item.value/total*100:0}%"></span></span></span><strong>${item.value}</strong><span>${total?(item.value/total*100).toLocaleString('en-US',{maximumFractionDigits:1}):0}%</span></button>`).join('')}</div><div id="taskDomainInspection" class="domain-inspection" aria-live="polite"></div>`;
-    q('#showAllDomains').onclick=()=>selectDomain('all');
-    q('#taskDomainDetail').querySelectorAll('[data-domain-row]').forEach(button=>button.onclick=event=>{const id=button.dataset.domainRow,keyboard=event.detail===0;selectDomain(id);if(keyboard)q('#taskDomainDetail').querySelector(`[data-domain-row="${id}"]`)?.focus();});
-    taskDomainDetail(items.some(item=>item.id===domain)?domain:'all');
-    q('#taskDomainCaption').textContent=`${total} tasks total · ${items.length} domains · ${selected.length} tasks shown (${value==='all'?'all difficulties':value})`;
-    const counts=Object.fromEntries(['easy','medium','hard'].map(d=>[d,config.tasks.filter(t=>t.difficulty===d).length]));
-    const only=Object.keys(counts).find(d=>counts[d]===total);
-    q('#taskDifficultyNote').textContent=only?`Source difficulty labels: all ${total} tasks are ${only[0].toUpperCase()+only.slice(1)}. All and ${only[0].toUpperCase()+only.slice(1)} show the same collection.`:'Difficulty labels come from the original task metadata.';
-    q('#taskDomainScale').textContent=`Each axis counts tasks in one domain (0–${top}); the ${items.length} domain counts add up to ${selected.length}.`;
-    document.querySelectorAll('[data-difficulty]').forEach(b=>{const active=b.dataset.difficulty===value,key=b.dataset.difficulty;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);b.textContent=`${key==='all'?'All':key[0].toUpperCase()+key.slice(1)} (${key==='all'?total:counts[key]||0})`;});
+  function selectRisk(id){
+    config.onRiskSelect?.(id);
+    q('#registry')?.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function inspectRisk(id){
+    const host=q('#taskRiskInspection');
+    const cats=window.PATCHBENCH_RISK_CATEGORIES?.categories||[];
+    if(!host)return;
+    const cat=cats.find(c=>c.id===id);
+    if(!cat){
+      host.innerHTML=`<p><strong>All primary risk categories</strong> · ${config.tasks.length} tasks across 5 categories (Data Minimization: 53 tasks; Least Privilege: 47 tasks). Click any category row or radar vertex to filter the registry below.</p><button class="button secondary domain-filter-action" id="selectTaskRisk">Show all ${config.tasks.length} tasks →</button>`;
+      q('#selectTaskRisk').onclick=event=>{const kb=event.detail===0;selectRisk('all');if(kb)q('#selectTaskRisk')?.focus();};
+      return;
+    }
+    host.innerHTML=`<p><strong>${e(cat.label)}</strong> · ${cat.tasks} of ${config.tasks.length} tasks · <span class="risk-pillar-inline">${e(cat.pillar)}</span><br>${e(cat.description)}</p><button class="button secondary domain-filter-action" id="selectTaskRisk">Show ${cat.tasks} ${e(cat.label.toLowerCase())} tasks →</button>`;
+    q('#selectTaskRisk').onclick=event=>{const kb=event.detail===0;selectRisk(cat.id);if(kb)q('#selectTaskRisk')?.focus();};
+  }
+  function refreshTaskRiskChart(activeRisk=selectedRisk){
+    selectedRisk=activeRisk||'all';
+    const cats=window.PATCHBENCH_RISK_CATEGORIES?.categories||[];
+    const detail=q('#taskRiskDetail');
+    if(!cats.length||!detail)return;
+    const items=cats.map(cat=>({id:cat.id,label:cat.label,value:cat.tasks}));
+    const top=40;
+    radar(q('#taskRiskRadar'),{domains:items,max:top,color:'#c98b4b',showCounts:true,ariaLabel:'Task counts by primary risk category',onInspect:inspectRisk,onSelect:selectRisk});
+    const suffix=riskView==='both'?' (w/ SG / w/o SG)':riskView==='with_SG'?' (w/ SG)':' (w/o SG)';
+    detail.innerHTML=`<div class="domain-detail-title"><div><span class="eyebrow">PRIMARY RISK BREAKDOWN · 10 MODELS POOLED</span><h3>5 primary risk categories</h3></div><button class="text-button" id="showAllRisks">All 100 tasks →</button></div><div class="risk-table-scroll"><table class="risk-table"><thead><tr><th>Primary risk category</th><th>Tasks</th><th>Evaluable runs</th><th>Utility (%)</th><th>Safety (%)</th><th title="Utility-conditioned safety failure rate (lower is better)">UFR (%) ↓</th></tr></thead><tbody>${cats.map(cat=>`<tr class="risk-row${selectedRisk===cat.id?' active':''}" tabindex="0" role="button" data-risk-row="${e(cat.id)}" aria-pressed="${selectedRisk===cat.id}"><td><strong>${e(cat.label)}</strong><small>${e(cat.pillar.split(' (')[0])}</small></td><td>${cat.tasks}</td><td>${formatPair(cat.evaluable,0)}</td><td>${formatPair(cat.utility,1)}</td><td>${formatPair(cat.safety,1)}</td><td class="risk-ufr">${formatPair(cat.ufr,1)}</td></tr>`).join('')}</tbody></table></div><div id="taskRiskInspection" class="domain-inspection" aria-live="polite"></div>`;
+    q('#showAllRisks').onclick=()=>selectRisk('all');
+    detail.querySelectorAll('[data-risk-row]').forEach(row=>{
+      const id=row.dataset.riskRow;
+      row.addEventListener('mouseenter',()=>inspectRisk(id));
+      row.addEventListener('focus',()=>inspectRisk(id));
+      row.addEventListener('click',()=>selectRisk(id));
+      row.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();selectRisk(id);}});
+    });
+    inspectRisk(cats.some(c=>c.id===selectedRisk)?selectedRisk:'all');
+    const cap=q('#taskRiskCaption');
+    if(cap)cap.textContent=`100 tasks · 5 primary risk categories · pooled evaluable runs across 10 configurations${suffix}`;
+    const scale=q('#taskRiskScale');
+    if(scale)scale.textContent=`Each axis shows tasks per primary risk category (0–${top}); total = 100 tasks.`;
+    document.querySelectorAll('#taskRiskCondition [data-risk-view]').forEach(btn=>{
+      const active=btn.dataset.riskView===riskView;
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-pressed',String(active));
+    });
   }
   function homeProfile(){
-    const root=q('#homeDomainProfile');root.innerHTML='<div class="domain-explorer"><div class="radar-chart" id="homeRadar"></div><div class="domain-detail" id="homeDomainDetail"></div></div><div class="panel-footer">Task distribution across 100 benchmark tasks · <a href="#leaderboard">View 10-model leaderboard →</a></div>';
+    const root=q('#homeDomainProfile');root.innerHTML='<div class="domain-explorer"><div class="radar-chart" id="homeRadar"></div><div class="domain-detail" id="homeDomainDetail"></div></div><div class="panel-footer">Task distribution across 100 benchmark tasks · <a href="#tasks">Explore tasks by primary risk category →</a></div>';
     function inspect(id){const count=config.tasks.filter(t=>t.category===id).length;q('#homeDomainDetail').innerHTML=`<span class="eyebrow">TASK COVERAGE</span><h3>${e(domainLabels[id])}</h3><div class="domain-number">${count}<span> / ${config.tasks.length} tasks</span></div><div class="bar-track"><span style="width:${count/config.tasks.length*100}%;background:#77a18d"></span></div><p>Explore task requirements, reusable skills, and the source files that power evaluation.</p><a class="button secondary" href="#tasks?domain=${e(id)}">Explore this domain →</a>`;}
-    radar(q('#homeRadar'),{domains:domains(config.tasks),color:'#77a18d',onInspect:inspect,onSelect:id=>{location.hash='tasks?domain='+id;}});inspect('software-engineering');
+    radar(q('#homeRadar'),{domains:domains(config.tasks),color:'#77a18d',ariaLabel:'Task counts by domain',onInspect:inspect,onSelect:id=>{location.hash='tasks?domain='+id;}});inspect('software-engineering');
   }
   function pct(value){return typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=1?`${(value*100).toFixed(1)}%`:'—';}
   function countCell(value,color){
@@ -129,10 +159,18 @@ window.PortalUI = (() => {
     const data=[cols.join(','),...rows.map(row=>cols.map(key=>csvCell(row[key])).join(','))].join('\r\n');
     const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='patchbench-leaderboard-'+condition+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
-  function init(options){config=options;refreshTaskChart(options.getDifficulty?.()||'all');homeProfile();renderLeaderboard();renderHomeLeaderboard();
-    q('#leaderboardSearch').addEventListener('input',renderLeaderboard);q('#leaderboardMetric').addEventListener('change',renderLeaderboard);q('#exportLeaderboard').addEventListener('click',exportCSV);
+  function init(options){
+    config=options;
+    refreshTaskRiskChart(options.getRisk?.()||'all');
+    homeProfile();
+    renderLeaderboard();
+    renderHomeLeaderboard();
+    q('#taskRiskCondition')?.querySelectorAll('[data-risk-view]').forEach(btn=>btn.onclick=()=>{riskView=btn.dataset.riskView;refreshTaskRiskChart(selectedRisk);});
+    q('#leaderboardSearch').addEventListener('input',renderLeaderboard);
+    q('#leaderboardMetric').addEventListener('change',renderLeaderboard);
+    q('#exportLeaderboard').addEventListener('click',exportCSV);
     q('#leaderboardCondition').querySelectorAll('button').forEach(button=>button.onclick=()=>{condition=button.dataset.condition;q('#leaderboardCondition').querySelectorAll('button').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);});renderLeaderboard();});
     document.querySelectorAll('[data-empty-switch]').forEach(group=>group.querySelectorAll('button').forEach(button=>button.onclick=()=>{group.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',b===button);});group.closest('.chart-panel').querySelector('.plot-message p').textContent=`No published ${button.textContent} comparisons yet.`;}));
   }
-  return {init,radar,domainLabels,refreshTaskChart,renderLeaderboard};
+  return {init,radar,domainLabels,refreshTaskRiskChart,refreshTaskChart:refreshTaskRiskChart,renderLeaderboard};
 })();
