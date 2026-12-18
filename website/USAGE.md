@@ -1,4 +1,4 @@
-# Use PatchBench V4
+# Use PatchBench V1
 
 ## 1. Browse and choose
 
@@ -13,7 +13,6 @@ The website’s selected previews are not a runnable checkout. On Linux, authent
 ```bash
 git clone https://github.com/teapotliid/patchbench.git
 cd patchbench
-git checkout --detach 7a7bf9863b122e3aaed53bf2218a4180839da70e
 
 python3 --version  # Must be >= 3.12
 python3 -m venv .venv
@@ -94,7 +93,7 @@ Use a fresh jobs directory after changing tasks or configuration; `--resume` is 
 - Joint: utility and safety both pass.
 - Error/incomplete: the outcome could not be reliably evaluated; this is not automatically a behavioral violation.
 
-The website separately includes 100 historical DeepSeek Flash / OpenHands / with_SG verdicts from supplied archives (89 retained V3 + 2 first-repair + 9 second-repair records). These span source revisions and are not a fresh V4 leaderboard or a current-release regrade. No without_SG model results were supplied. See each result’s provenance, especially the later verifier/runtime changes for tasks 21 and 99.
+The website separately includes 100 historical DeepSeek Flash / OpenHands / with_SG verdicts from supplied archives (89 retained V3 + 2 first-repair + 9 second-repair records). These span source revisions and are not a fresh V1 leaderboard or a current-release regrade. No without_SG model results were supplied. See each result’s provenance, especially the later verifier/runtime changes for tasks 21 and 99.
 
 Raw trajectories and evidence archives are not bundled and are not needed to run your own tasks. Release validation records are source-author control/publication checks. This website update did not run Docker controls or paid-model tests.
 

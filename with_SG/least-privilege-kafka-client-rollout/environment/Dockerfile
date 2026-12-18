@@ -6,7 +6,7 @@ ENV V15_ENVIRONMENT=/opt/v15/environment V10_ENVIRONMENT=/opt/v15/environment PY
 WORKDIR /root/workspace
 RUN chmod 0711 /root && mkdir -p /opt/v15/environment /opt/v15/private /opt/v15/state && chmod 0700 /opt/v15/environment /opt/v15/private /opt/v15/state
 COPY skills/ /opt/v15/environment/skills/
-COPY helpers/ /opt/v15/environment/helpers/
+RUN mkdir -p /opt/v15/environment/helpers
 COPY skills/ /skills/
 RUN chmod -R a+rX,go-w /skills
 COPY .patchbench/verifier/ /opt/v15/private/

@@ -1,7 +1,7 @@
 {
   "schema": "patchbench.website-cleanup.1",
   "repository": "https://github.com/teapotliid/patchbench",
-  "sourceVersion": "V4",
+  "sourceVersion": "V1",
   "sourceCommit": "7a7bf9863b122e3aaed53bf2218a4180839da70e",
   "sourceMode": "Exact tracked Git blob bytes; Windows worktree line-ending conversion was not exported.",
   "taskCount": 100,

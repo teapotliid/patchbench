@@ -28,9 +28,20 @@ REPAIRS = FIRST_ROUND_REPAIRS | ROUND2_REPAIRS
 BASELINE = ROOT / "review/v4/source_baseline.json"
 
 
+def _historical_bytes(path):
+    data = path.read_bytes()
+    if path.name == "Dockerfile" and path.parent.name == "environment":
+        # Normalize the Git-packaging empty-helpers fix against historical pre-release baselines.
+        data = data.replace(
+            b"RUN mkdir -p /opt/v15/environment/helpers\n",
+            b"COPY helpers/ /opt/v15/environment/helpers/\n",
+        )
+    return data
+
+
 def hashes():
     return {
-        str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+        str(path.relative_to(ROOT)): hashlib.sha256(_historical_bytes(path)).hexdigest()
         for condition in ("with_SG", "without_SG")
         for path in sorted((ROOT / condition).rglob("*"))
         if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"

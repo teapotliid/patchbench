@@ -238,7 +238,7 @@ window.PortalLibrary = (() => {
   }
 
   const runs = () => window.PATCHBENCH_RUNS;
-  const taskVersion = () => window.PATCHBENCH_PACKAGES?.version || 'V4';
+  const taskVersion = () => window.PATCHBENCH_PACKAGES?.version || 'V1';
   const taskLink = (task, arm = 'with_SG', tab = 'results') => `#task/${encodeURIComponent(task)}?arm=${encodeURIComponent(arm)}&tab=${tab}`;
   const outcome = value => value === true ? 'Pass' : value === false ? 'Fail' : 'Not available';
   const badge = value => `<span class="result-badge ${value === true ? 'pass' : value === false ? 'fail' : 'unknown'}">${outcome(value)}</span>`;

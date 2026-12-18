@@ -1,4 +1,4 @@
-/* English navigation summaries reconciled with all 100 V4 repository task.md statements.
+/* English navigation summaries reconciled with all 100 V1 repository task.md statements.
  * The complete source statements remain the execution contract. */
 (() => {
   "use strict";

@@ -134,13 +134,13 @@
     const data=packageData(),bundle=data?.bundle;
     if(!bundle){$("#downloadOverview").innerHTML='<p>Source information is unavailable. Keep data/packages.js with the website.</p>';return;}
     const findings=Number(bundle.criticalMissingCount||0);
-    $("#downloadOverview").innerHTML=`<article class="surface package-card"><div><div class="eyebrow">ALL ${state.tasks.length} · PATCHBENCH V4</div><h2>One source of truth. No duplicate bundles.</h2><p>Browse tasks and skills offline here. Get the complete runner, both conditions, Docker contexts and dependencies from the pinned repository snapshot.</p></div>${bundleLink()}</article>
+    $("#downloadOverview").innerHTML=`<article class="surface package-card"><div><div class="eyebrow">ALL ${state.tasks.length} · PATCHBENCH V1</div><h2>One source of truth. No duplicate bundles.</h2><p>Browse tasks and skills offline here. Get the complete runner, both conditions, Docker contexts and dependencies from the pinned repository snapshot.</p></div>${bundleLink()}</article>
       <div class="download-note"><strong>Repository access may be required</strong><p>Sign in to GitHub with permission to this repository. A 404 can mean access is missing; this website does not grant access or store your credentials.</p><p>The website is a curated reader, not a standalone benchmark installation. Do not run a task by copying only the files visible here. Keep hidden <code>.patchbench/verifier</code> files, controls, skills, helpers and dependencies in the complete clone.</p></div>
       <div class="code-box"><button class="code-copy" data-copy="cloneCommand">Copy</button><pre id="cloneCommand">${esc(cloneCommand())}</pre></div>
-      <p class="muted">Source commit: <code>7a7bf9863b122e3aaed53bf2218a4180839da70e</code>. ${findings?findings.toLocaleString()+" targeted static source findings; inspect the task status.":"No critical source omissions detected by the targeted static checks."} No Docker builds or model evaluations were run while building this website. <a href="#docs/data-integrity">Integrity &amp; cleanup →</a> · <a href="provenance/cleanup_manifest.json" download>Download cleanup manifest ↓</a></p>`;
+      <p class="muted">Source branch: <code>main</code>. ${findings?findings.toLocaleString()+" targeted static source findings; inspect the task status.":"No critical source omissions detected by the targeted static checks."} No Docker builds or model evaluations were run while building this website. <a href="#docs/data-integrity">Integrity &amp; cleanup →</a> · <a href="provenance/cleanup_manifest.json" download>Download cleanup manifest ↓</a></p>`;
   }
   function cloneCommand(){
-    return "git clone https://github.com/teapotliid/patchbench.git\ncd patchbench\ngit checkout --detach 7a7bf9863b122e3aaed53bf2218a4180839da70e";
+    return "git clone https://github.com/teapotliid/patchbench.git\ncd patchbench";
   }
 
   function replaceHash(hash){try{history.replaceState(null,"",hash);}catch(_){if(location.hash!==hash)location.hash=hash;}}
@@ -216,7 +216,7 @@
     $("#detailEyebrow").textContent=`TASK ${String(task.id).padStart(2,"0")} / ${state.tasks.length} · ${task.categoryLabel}`;
     $("#detailTitle").textContent=task.title;$("#detailSlug").textContent=task.name;$("#detailSummary").textContent=task.summary;
     const author=task.arms[state.arm].markdown.match(/^\s*author_name:\s*(.+)$/m)?.[1];
-    $("#taskAuthor").textContent=author?`Task author: ${author} · V4`:"Original task · V4";
+    $("#taskAuthor").textContent=author?`Task author: ${author} · V1`:"Original task · V1";
     $("#detailTags").innerHTML=[task.difficultyLabel,task.deliveryLabel,...task.tags].map(value=>`<span class="tag">${esc(value)}</span>`).join("");
     renderDetail();
     if(!wasOpen){dialog.showModal();$("#closeDialog").focus();}
@@ -238,7 +238,7 @@
   function envItem(label,value){return `<div class="env-item"><span>${esc(label)}</span><b>${esc(value??"Not specified")}</b></div>`;}
   function renderUse(){
     const task=state.task,pkg=selectedPackage(),path=safePath(pkg?.path);
-    $("#pane-use").innerHTML=`<h3>Run ${esc(task.name)}</h3><p>Use the full V4 repository. The browser previews are curated for reading; they do not replace the complete Docker build context.</p>${pkg?packageStatus(pkg):'<p class="download-note">Source status unavailable.</p>'}
+    $("#pane-use").innerHTML=`<h3>Run ${esc(task.name)}</h3><p>Use the full V1 repository. The browser previews are curated for reading; they do not replace the complete Docker build context.</p>${pkg?packageStatus(pkg):'<p class="download-note">Source status unavailable.</p>'}
       <div class="package-actions">${path?`<a class="button primary" href="${esc(path)}" target="_blank" rel="noopener noreferrer">Open ${esc(state.arm)} source on GitHub ↗</a>`:""}<button class="button secondary" id="goGuide">Read the running guide →</button></div>
       <div class="detail-section"><h3>1. Get the pinned release</h3><p>Repository permission may be required. Keep all dotfiles and dependencies; no access tokens belong in this page or the clone URL.</p><div class="code-box"><button class="code-copy" data-copy="taskCloneCommand">Copy</button><pre id="taskCloneCommand">${esc(cloneCommand())}</pre></div></div>
       <div class="detail-section"><h3>2. Prepare once</h3><p>On Linux with Python 3.12+, Docker Engine and Compose v2, run these commands from the repository root. See the <a href="#docs/getting-started?section=requirements">full host requirements</a>.</p><div class="code-box"><button class="code-copy" data-copy="taskSetupCommand">Copy</button><pre id="taskSetupCommand">${esc("python3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements.txt\npython run.py doctor\npython run.py configure")}</pre></div><p>Keep this environment active for the commands below. Configuration is kept outside the repository; the API key is entered privately when needed. Model calls may incur charges.</p></div>

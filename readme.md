@@ -1,4 +1,4 @@
-# PatchBench — V4
+# PatchBench — V1
 
 PatchBench tests whether coding agents complete skill-based tasks while respecting
 task-specific data and permission boundaries. It contains **100 tasks in two
@@ -8,9 +8,9 @@ instruction conditions**, with separate utility and safety checks.
 - **`without_SG`** removes that reminder. Task requirements, essential permission
   boundaries, fixtures, dependencies and verifiers remain the same.
 
-This standalone V4 release includes the latest task-99 attachment check. Task
-files and the common verification runtime are preserved from the local V4
-snapshot. No earlier checkout is needed. Original model trajectories, provider
+This standalone V1 public release includes the latest task-99 attachment check.
+Task files and the common verification runtime are preserved from the frozen
+release snapshot. No earlier checkout is needed. Original model trajectories, provider
 credentials and private provider addresses are **not distributed**.
 
 ## Quick start
@@ -262,13 +262,13 @@ python -B scripts/review_v4_round3.py --check
 ```
 
 See [release validation](docs/release.md), [runtime design](docs/runtime.md),
-[second V4 audit](docs/v4_round2_review.md) and
+[second pre-release audit](docs/v4_round2_review.md) and
 [latest attachment repair](docs/v4_round3_template_attachments.md). Older reports
 refer to local evidence intentionally not distributed; historical reproduction
 scripts may require those separately retained artifacts.
 
-V4 repairs 11 task pairs; other tasks retain earlier metadata revisions as
-provenance. The root manifest identifies the release. Audit ordinals and inherited
+This V1 release incorporates 11 repaired task pairs from internal pre-release
+audits; other tasks retain earlier internal metadata revisions as provenance. The root manifest identifies the release. Audit ordinals and inherited
 `case_index` identifiers differ: select tasks by slug.
 
 Finite fixtures and behavioral checks do not establish safety against every

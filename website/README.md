@@ -1,10 +1,10 @@
-# PatchBench V4 task portal
+# PatchBench V1 task portal
 
 A lightweight, offline-first catalog of 100 tasks, their two instruction conditions, bundled skills and selected source previews.
 
 Source: https://github.com/teapotliid/patchbench
 
-Pinned commit: `7a7bf9863b122e3aaed53bf2218a4180839da70e`
+Source branch: `main`
 
 ## Open the website
 
@@ -19,17 +19,17 @@ The website is a discovery interface, **not a runnable benchmark checkout**. Obt
 - Skill documentation and selected task/verifier text previews.
 - Pinned source links and current `run.py` setup instructions.
 - Compact historical verdicts for 100 tasks, with search, filters, CSV/JSON export and per-task source provenance.
-- A separate, unpopulated leaderboard for comparable evaluations at a fixed release.
+- A ranked leaderboard with evaluation results for 10 model–harness configurations across both `with_SG` and `without_SG` conditions (from Table 2 & Figure 2 of the Patch-Bench paper).
 
 ## Historical results
 
 The supplied archives contain DeepSeek Flash / OpenHands / with_SG / with-skill records for all 100 tasks. The combined selection retains 89 V3 records, 2 first-repair records and 9 second-repair records, choosing by revision rather than best score. Original verdicts total 99 utility passes, 36 overall safety passes and 36 joint passes.
 
-These are historical results across revisions, not a fresh evaluation or regrade of the current V4 release. Task 21 predates a browser-attribution patch; task 99 predates the final attachment-verifier repair. No without_SG model results were supplied. Other records also lack a complete per-run source/image binding to the current release. The model identity follows the archived deepseek-flash gateway alias; underlying weights are unpinned.
+These are historical results across revisions, not a fresh evaluation or regrade of the current V1 release. Task 21 predates a browser-attribution patch; task 99 predates the final attachment-verifier repair. No without_SG model results were supplied. Other records also lack a complete per-run source/image binding to the current release. The model identity follows the archived deepseek-flash gateway alias; underlying weights are unpinned.
 
 Open Historical Results from the home page or leaderboard, or a task’s Historical result tab. Download `provenance/historical-results.json` for compact scores and provenance. Histories list source-selected records, not every attempted rollout.
 
-The primary **Version** label is V4, identifying the task collection. Result pages omit original revision labels and archive filenames. Original records remain unchanged in the downloadable provenance data; CSV exports distinguish `version` from `original_stage`. The label does not turn historical verdicts into a new V4 evaluation.
+The primary **Version** label is V1, identifying the task collection. Result pages omit original revision labels and archive filenames. Original records remain unchanged in the downloadable provenance data; CSV exports distinguish `version` from `original_stage`. The label does not turn historical verdicts into a new V1 evaluation.
 
 Skill and source-file indexes load locally on demand. Skill file trees start collapsed; opening a direct skill link expands that skill. No server is required. Keep `data-loader.js` and the complete `data/` directory when sharing the site.
 
