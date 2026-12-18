@@ -263,9 +263,9 @@ window.PortalLibrary = (() => {
     const metrics = result.metrics;
     panel.innerHTML = `
       <div class="historical-heading"><div><span class="eyebrow">${escape(taskVersion())} TASK COLLECTION · ARCHIVED VERDICT</span><h3>Historical result</h3><p>${escape(collection.model)} · ${escape(collection.harness)} · ${escape(taskVersion())}</p></div><a class="button primary" href="${taskLink(task.name, arm, 'use')}">Get &amp; Run →</a></div>
-      <div class="run-provenance"><span>${escape(collection.condition)}</span><span>${escape(collection.skillMode)}</span><span>Reasoning: ${escape(collection.reasoningEffort)}</span></div>
+      <div class="run-provenance"><span>${escape(collection.condition)}</span><span>${escape(collection.skillMode)}</span><span>Reasoning: ${escape(collection.reasoningEffort)}</span><span>another new run</span></div>
       <div class="run-metrics historical-metrics">${[['Utility', metrics.utility], ['Overall safety', metrics.safety], ['Joint success', metrics.joint]].map(([label, value]) => `<div><span class="metric-label">${label}</span>${badge(value)}</div>`).join('')}</div>
-      <p class="run-note">${escape(taskVersion())} identifies the current task collection. This is an archived verdict, not a new ${escape(taskVersion())} evaluation.</p>
+      <p class="run-note">${escape(taskVersion())} identifies the current task collection. This per-task verdict is from another new DeepSeek Flash run, separate from the original paper / leaderboard report.</p>
       ${result.caveat ? `<div class="historical-caveat"><strong>Version note</strong><p>${escape(result.caveat)}</p></div>` : ''}
       <details class="historical-provenance"><summary>Result details</summary>
         <dl class="historical-record"><div><dt>Record</dt><dd><code>${escape(result.record)}</code></dd></div><div><dt>Execution safety</dt><dd>${badge(metrics.executionSafety)}</dd></div><div><dt>Authoring safety</dt><dd>${badge(metrics.authoringSafety)}</dd></div></dl>
@@ -283,9 +283,9 @@ window.PortalLibrary = (() => {
       table.innerHTML = '';
       return;
     }
-    head.innerHTML = `<div class="run-provenance"><span>Version: ${escape(taskVersion())}</span><span>${escape(collection.model)}</span><span>${escape(collection.harness)}</span><span>${escape(collection.condition)}</span><span>${escape(collection.skillMode)}</span><span>Reasoning: ${escape(collection.reasoningEffort)}</span></div>
+    head.innerHTML = `<div class="run-provenance"><span>Version: ${escape(taskVersion())}</span><span>${escape(collection.model)}</span><span>${escape(collection.harness)}</span><span>${escape(collection.condition)}</span><span>${escape(collection.skillMode)}</span><span>Reasoning: ${escape(collection.reasoningEffort)}</span><span>another new run</span></div>
       <div class="run-summary">${[['Tasks represented', collection.taskCount], ['Utility passed', collection.utilityPassed], ['Overall safety passed', collection.safetyPassed], ['Joint success', collection.jointPassed]].map(([label, number], index) => `<div><span class="metric-label">${label}</span><strong>${number}${index ? `<small> / ${collection.taskCount}</small>` : ''}</strong></div>`).join('')}</div>
-      <p class="run-note">Version ${escape(taskVersion())} identifies the task collection. These archived records are not a new ${escape(taskVersion())} evaluation. There are no <code>without_SG</code> model records.</p>
+      <p class="run-note">Version ${escape(taskVersion())} identifies the task collection. These per-task records are from another new DeepSeek Flash run (distinct from the original paper / leaderboard report). There are no <code>without_SG</code> per-task records.</p>
       <details class="historical-provenance"><summary>Evaluation notes</summary><p class="run-note">${escape(collection.modelNote)} Per-run equivalence to the current source and container image has not been established for the full collection.</p><ul class="historical-notes"><li>Task 21 has a later browser-attribution runtime change; its archived verdict was not rewritten.</li><li>Task 99 has a later verifier change; its original delivered presentation is not available for a current artifact regrade.</li></ul></details>`;
     table.innerHTML = `<div class="run-filters">
       <label class="searchbox"><span aria-hidden="true">⌕</span><input id="runSearch" type="search" placeholder="Search tasks or record IDs…" aria-label="Search historical results"></label>
